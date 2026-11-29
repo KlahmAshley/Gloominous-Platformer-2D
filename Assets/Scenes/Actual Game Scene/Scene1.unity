@@ -3191,11 +3191,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 10337ea58d6a95f42877e6203ee0f316, type: 3}
---- !u!4 &1172075066 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4279476634687433619, guid: be931252bfd4749428658b0ae3a321b1, type: 3}
-  m_PrefabInstance: {fileID: 955933673282211378}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1181512838
 GameObject:
   m_ObjectHideFlags: 0
@@ -3451,8 +3446,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1172075066}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1242928236
@@ -3467,9 +3461,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cfe0e12c9a2d75499978bf74470fbc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerSpeed: {fileID: 6544447182882019343, guid: 3323bae66885e6c4f8e826b23d07d2a1, type: 3}
-  powerJump: {fileID: 1701531848599773095, guid: ba160e4df1a2b584b9be24a2edae93cc, type: 3}
-  powerBig: {fileID: 7958410640449417362, guid: 06dfcf2915483804b92baa23c03d8934, type: 3}
 --- !u!114 &1242928237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4829,7 +4820,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1242928235}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2262626854521621432, guid: be931252bfd4749428658b0ae3a321b1, type: 3}
       propertyPath: Mute
@@ -5016,6 +5007,10 @@ PrefabInstance:
       propertyPath: orbPickupSound
       value: 
       objectReference: {fileID: 1903854985}
+    - target: {fileID: 8689416385624210970, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5055,6 +5050,7 @@ SceneRoots:
   - {fileID: 583122934}
   - {fileID: 921168059}
   - {fileID: 1242928235}
+  - {fileID: 955933673282211378}
   - {fileID: 1506384028}
   - {fileID: 1965374575}
   - {fileID: 834536541}
