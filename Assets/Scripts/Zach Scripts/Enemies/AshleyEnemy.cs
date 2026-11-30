@@ -7,6 +7,10 @@ public class AshleyEnemy : Enemy
     public LayerMask groundLayer;
 
     RaycastHit2D hit;
+
+    private OrbCollision orbCollision;
+    private bool isEnemyReactionOn;
+
     protected override void Awake()
     {
         base.Awake();
@@ -15,6 +19,12 @@ public class AshleyEnemy : Enemy
     {
         Move();
         PatrolCheck();
+
+        if (isEnemyReactionOn)
+        {
+            //chnage to the shocked ashley
+            Debug.Log("Ashley is shocked!");
+        }
     }
     protected override void Move()
     {
@@ -45,5 +55,20 @@ public class AshleyEnemy : Enemy
     override protected void Die()
     {
         base.Die();
+    }
+
+
+    public override void Notify(Subject subject)
+    {
+        if(!orbCollision)
+        {
+            orbCollision = subject.GetComponent<OrbCollision>();
+        }
+
+        if(orbCollision)
+        {
+            isEnemyReactionOn = orbCollision.IsEnemyReactionOn;
+        }
+
     }
 }

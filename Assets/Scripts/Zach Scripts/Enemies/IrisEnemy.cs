@@ -16,6 +16,9 @@ public class IrisEnemy : Enemy
 
     private float boostTimer;
     private bool isBoosting;
+
+    private OrbCollision orbCollision;
+    private bool isEnemyReactionOn;
     protected override void Awake()
     {
         base.Awake();
@@ -47,6 +50,12 @@ public class IrisEnemy : Enemy
             isBoosting = false;
             rb.gravityScale = fallingGrav;
         }
+
+        if (isEnemyReactionOn)
+        {
+            //chnage to the angry iris
+        }
+
     }
     private void FixedUpdate()
     {
@@ -79,6 +88,20 @@ public class IrisEnemy : Enemy
     }
     void Sink()
     {
+
+    }
+
+    public override void Notify(Subject subject)
+    {
+        if (!orbCollision)
+        {
+            orbCollision = subject.GetComponent<OrbCollision>();
+        }
+
+        if (orbCollision)
+        {
+            isEnemyReactionOn = orbCollision.IsEnemyReactionOn;
+        }
 
     }
 }

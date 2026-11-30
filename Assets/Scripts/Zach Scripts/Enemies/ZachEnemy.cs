@@ -16,6 +16,9 @@ public class ZachEnemy : Enemy
     RaycastHit2D hitLeft;
     RaycastHit2D hitRight;
     public float fireRate = 1.5f;
+
+    private OrbCollision orbCollision;
+    private bool isEnemyReactionOn;
     protected override void Awake()
     {
         base.Awake();
@@ -33,6 +36,11 @@ public class ZachEnemy : Enemy
         Move();
         CheckDistance();
         FacePlayer();
+
+        if (isEnemyReactionOn)
+        {
+            //chnage to the sad zach
+        }
     }
     protected override void Move()
     {
@@ -91,5 +99,19 @@ public class ZachEnemy : Enemy
     override protected void Die()
     {
         base.Die();
+    }
+
+    public override void Notify(Subject subject)
+    {
+        if (!orbCollision)
+        {
+            orbCollision = subject.GetComponent<OrbCollision>();
+        }
+
+        if (orbCollision)
+        {
+            isEnemyReactionOn = orbCollision.IsEnemyReactionOn;
+        }
+
     }
 }

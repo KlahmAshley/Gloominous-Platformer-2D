@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using System;
 
-public class OrbCollision : MonoBehaviour
+public class OrbCollision : Subject
 {
    // private ParticleSpawner particleSpawner;
     private OrbFactory orbFactory;
@@ -32,6 +32,19 @@ public class OrbCollision : MonoBehaviour
 
     public Transform pTransform;
 
+    public bool IsEnemyReactionOn
+    { 
+        get; private set;
+    }
+
+    public int CurrentOrbs
+    {
+        get { return collected; }
+    }
+
+    private bool IsEnemyReactOn;
+    private int reactAmount = 5;
+   
 
     void Awake()
     {
@@ -54,7 +67,7 @@ public class OrbCollision : MonoBehaviour
     void Start()
     {
         orbCounter.text = collected + "/" + remainingOrbs;
-        
+        StartEnemies();
     }
  
 private void OnTriggerEnter2D(Collider2D collision)
@@ -141,6 +154,11 @@ private void OnTriggerEnter2D(Collider2D collision)
             orbCounter.text = collected + "/" + remainingOrbs;
 
             UnityEngine.Object.FindFirstObjectByType<GameManager>().GetComponent<GameManager>().OrbCollected();
+
+            if (collected == reactAmount)
+            {
+                NotifyObservers();
+            }
         }
 
 
@@ -166,6 +184,21 @@ private void OnTriggerEnter2D(Collider2D collision)
         //  currentP.transform.localScale = Vector3.one;
 
     }
+    private void StartEnemies()
+    {
+        IsEnemyReactOn = true;
+
+    }
+
+public void ToggleReact()
+    {
+        if (IsEnemyReactOn)
+        {
+            IsEnemyReactionOn = !IsEnemyReactionOn;
+        }
+        NotifyObservers();
+    }
+
 }
 
 
