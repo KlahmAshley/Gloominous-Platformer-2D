@@ -1107,6 +1107,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 1037280918}
+    - target: {fileID: 4060533112954561575, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
+      propertyPath: shootAction.m_Name
+      value: Shoot
+      objectReference: {fileID: 0}
     - target: {fileID: 4981002837066262043, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: powerUpSound
       value: 
@@ -2105,9 +2109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cfe0e12c9a2d75499978bf74470fbc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerSpeed: {fileID: 6544447182882019343, guid: 3323bae66885e6c4f8e826b23d07d2a1, type: 3}
-  powerJump: {fileID: 1701531848599773095, guid: ba160e4df1a2b584b9be24a2edae93cc, type: 3}
-  powerBig: {fileID: 7958410640449417362, guid: 06dfcf2915483804b92baa23c03d8934, type: 3}
 --- !u!4 &817971364
 Transform:
   m_ObjectHideFlags: 0

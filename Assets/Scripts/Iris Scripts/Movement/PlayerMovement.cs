@@ -10,10 +10,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputReader inputReader;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] float deathBarrierY = -6f;
+    [SerializeField] OrbCollision skinColour;
     Rigidbody2D rb;
+    BulletSpawner gun;
     float horizontalInput;
     int hp = 1;
-
+    public Vector2 facingDir = Vector2.right;
 
     public Animator animator;
 
@@ -28,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        gun = GetComponent<BulletSpawner>();
     }
 
     void Start()
@@ -72,8 +75,8 @@ public class PlayerMovement : MonoBehaviour
     {
         if (moveDir != 0)
         {
+            facingDir = new Vector2(moveDir, 0);
             GetComponent<SpriteRenderer>().flipX = moveDir > 0;
-      
         }
         if (moveDir != 0 && IsGrounded())
         {
@@ -102,12 +105,21 @@ public class PlayerMovement : MonoBehaviour
     {
         if (IsGrounded())
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce); 
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             AudioManager.Instance.PlaySound(jumpSound);
             animator.SetBool("IsJump", true);
             animator.SetBool("IsWalk", false);
             animator.SetBool("IsIdle", false);
 
+        }
+    }
+
+    public void ExecuteShoot()
+    {
+        if (skinColour.characterColor != Color.white)
+        {
+            gun.Shoot(skinColour.characterColor);
+            skinColour.SetColour(Color.white);
         }
     }
 

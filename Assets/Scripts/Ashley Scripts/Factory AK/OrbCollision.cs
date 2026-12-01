@@ -30,6 +30,8 @@ public class OrbCollision : MonoBehaviour
     public ParticleSystem blueP;
     public GameObject currentP;
 
+    public Color characterColor = Color.white;
+
     public Transform pTransform;
 
 
@@ -57,7 +59,7 @@ public class OrbCollision : MonoBehaviour
         
     }
  
-private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
 
         bool isOrb = false;
@@ -75,11 +77,7 @@ private void OnTriggerEnter2D(Collider2D collision)
             //     currentP.transform.SetParent(pTransform);
             //     currentP.transform.localScale = Vector3.one;
 
-            ParticlesALL currentP = particlePoolAll.SpawnRed();
-            currentP.transform.SetParent(pTransform);
-            currentP.transform.localScale = Vector3.one;
-
-            StartCoroutine(ColourTime(5));
+            SetColour(Color.red);
 
         }
  
@@ -98,12 +96,7 @@ private void OnTriggerEnter2D(Collider2D collision)
             //      currentP.transform.SetParent(pTransform);
             //      currentP.transform.localScale = Vector3.one;
 
-           
-            ParticlesALL currentP = particlePoolAll.SpawnBlue();
-            currentP.transform.SetParent(pTransform);
-            currentP.transform.localScale = Vector3.one;
-
-            StartCoroutine(ColourTime(5));
+            SetColour(Color.blue);
         }
 
 
@@ -121,9 +114,7 @@ private void OnTriggerEnter2D(Collider2D collision)
             //    currentP.transform.SetParent(pTransform);
             //   currentP.transform.localScale = Vector3.one;
 
-            ParticlesALL currentP = particlePoolAll.SpawnGreen();
-            currentP.transform.SetParent(pTransform);
-            currentP.transform.localScale = Vector3.one;
+            SetColour(Color.green);
 
 
             StartCoroutine(ColourTime(5));
@@ -150,11 +141,33 @@ private void OnTriggerEnter2D(Collider2D collision)
             LevelOver?.Invoke();
             SceneChanger.Instance.SetSceneByName("Scene2");
         }
-
-
     }
 
-
+    public void SetColour(Color colour)
+    {
+        ParticlesALL currentP = null;
+        characterColor = colour;
+        if (colour == Color.green)
+        {
+            currentP = particlePoolAll.SpawnGreen();
+        }
+        else if (colour == Color.blue)
+        {
+            currentP = particlePoolAll.SpawnBlue();
+        }
+        else if (colour == Color.red)
+        {
+            currentP = particlePoolAll.SpawnRed();
+        }
+        else if (colour == Color.white)
+        {
+            currentP = particlePoolAll.SpawnNormal();
+            PlayerSprite.color = colour;
+        }
+        currentP.transform.SetParent(pTransform);
+        currentP.transform.localScale = Vector3.one;
+        StartCoroutine(ColourTime(5));
+    }
 
     private IEnumerator ColourTime(float waitTime)
     {

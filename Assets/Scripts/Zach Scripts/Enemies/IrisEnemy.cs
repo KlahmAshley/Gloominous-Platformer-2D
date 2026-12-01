@@ -73,7 +73,7 @@ public class IrisEnemy : Enemy
         float directionX = Mathf.Sign(target.position.x - transform.position.x);
         rb.linearVelocity = new Vector2(directionX * horizontal, boostForce);
     }
-    override protected void Die()
+    override public void Die()
     {
         base.Die();
     }

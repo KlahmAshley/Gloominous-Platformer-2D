@@ -42,7 +42,7 @@ public class AshleyEnemy : Enemy
             FlipDirection();
         }
     }
-    override protected void Die()
+    override public void Die()
     {
         base.Die();
     }

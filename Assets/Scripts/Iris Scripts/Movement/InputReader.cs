@@ -9,6 +9,7 @@ public class InputReader : MonoBehaviour
     [SerializeField] GameManager gameManager;
     public InputAction walkAction;
     public InputAction jumpAction;
+    public InputAction shootAction;
     public InputRoot inputData { get; set; }
     public List<InputRoot> inputRecording = new List<InputRoot>();
     bool isPlayback;
@@ -18,6 +19,7 @@ public class InputReader : MonoBehaviour
     private ICommandPlus leftCommand = new MoveLeftCommand();
     private ICommandPlus rightCommand = new MoveRightCommand();
     private ICommandPlus nonCommand = new NonCommand();
+    private ICommandPlus shootCommand = new ShootCommand();
 
     //private Dictionary<KeyCode, ICommandPlus> keyBindings = new Dictionary<KeyCode, ICommandPlus>();
     //private ICommand pauseCommand = new PauseCommand(gameManager);
@@ -31,6 +33,7 @@ public class InputReader : MonoBehaviour
     {
         walkAction = inputActions.FindAction("PlayerAction/Walk");
         jumpAction = inputActions.FindAction("PlayerAction/Jump");
+        shootAction = inputActions.FindAction("PlayerAction/Shoot");
         SceneChanger sceneChanger = Object.FindFirstObjectByType<SceneChanger>().GetComponent<SceneChanger>();
         if (sceneChanger.isReplay)
         {
@@ -47,12 +50,14 @@ public class InputReader : MonoBehaviour
     {
         inputActions.FindAction("PlayerAction/Walk").Enable();
         inputActions.FindAction("PlayerAction/Jump").Enable();
+        inputActions.FindAction("PlayerAction/Shoot").Enable();
     }
 
     void OnDisable()
     {
         walkAction.Disable();
         jumpAction.Disable();
+        shootAction.Disable();
     }
 
     private void Update()
@@ -78,7 +83,8 @@ public class InputReader : MonoBehaviour
             inputData = new InputRoot
             {
                 walkInput = walkAction.ReadValue<float>(),
-                jumpPressed = jumpAction.WasPressedThisFrame()
+                jumpPressed = jumpAction.WasPressedThisFrame(),
+                shootPressed = shootAction.WasPressedThisFrame()
             };
             inputRecording.Add(inputData);
             ProcessData(inputData);
@@ -104,6 +110,10 @@ public class InputReader : MonoBehaviour
         if (data.jumpPressed)
         {
             jumpCommand.Execute(player);
+        }
+        if (data.shootPressed)
+        {
+            shootCommand.Execute(player);
         }
     }
 }
