@@ -32,6 +32,10 @@ public class OrbCollision : Subject
 
     public Transform pTransform;
 
+    private AshleyEnemy ashley;
+    private IrisEnemy iris;
+    private ZachEnemy zach;
+
     public bool IsEnemyReactionOn
     { 
         get; private set;
@@ -157,6 +161,7 @@ private void OnTriggerEnter2D(Collider2D collision)
 
             if (collected == reactAmount)
             {
+                IsEnemyReactionOn = true;
                 NotifyObservers();
             }
         }
@@ -187,6 +192,13 @@ private void OnTriggerEnter2D(Collider2D collision)
     private void StartEnemies()
     {
         IsEnemyReactOn = true;
+        ashley = (AshleyEnemy)FindObjectOfType(typeof(AshleyEnemy));
+        iris = (IrisEnemy)FindObjectOfType(typeof(IrisEnemy));
+        zach = (ZachEnemy)FindObjectOfType(typeof(ZachEnemy));
+
+        Attach(ashley);
+        Attach(iris);
+        Attach(zach);
 
     }
 

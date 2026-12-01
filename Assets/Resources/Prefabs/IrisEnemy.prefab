@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ac2160d16e7ff74c927dc9c18d83cde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 0}
+  rb: {fileID: 396791519470301816}
   moveSpeed: 5
   enemyType: 2
   ignoreLayers:
@@ -189,6 +189,8 @@ MonoBehaviour:
   normalGrav: 0.5
   maxFallSpeed: 1
   target: {fileID: 4595875506279277412}
+  ReactionSprite: {fileID: -5362525918157806520, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
+  irisSR: {fileID: 8912046207117915864}
 --- !u!95 &6769694366934138961
 Animator:
   serializedVersion: 7

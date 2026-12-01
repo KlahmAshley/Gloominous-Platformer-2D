@@ -19,6 +19,9 @@ public class IrisEnemy : Enemy
 
     private OrbCollision orbCollision;
     private bool isEnemyReactionOn;
+
+    public Sprite ReactionSprite;
+    public SpriteRenderer irisSR;
     protected override void Awake()
     {
         base.Awake();
@@ -35,7 +38,12 @@ public class IrisEnemy : Enemy
             }
         }
     }
-
+ 
+    private void Start()
+    {
+        irisSR = GetComponent<SpriteRenderer>();
+    }
+   
     // Update is called once per frame
     void Update()
     {
@@ -53,7 +61,8 @@ public class IrisEnemy : Enemy
 
         if (isEnemyReactionOn)
         {
-            //chnage to the angry iris
+            irisSR.sprite = ReactionSprite;
+            isEnemyReactionOn = false;
         }
 
     }

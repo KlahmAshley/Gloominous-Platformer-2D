@@ -11,9 +11,17 @@ public class AshleyEnemy : Enemy
     private OrbCollision orbCollision;
     private bool isEnemyReactionOn;
 
+    public Sprite ReactionSprite;
+    public SpriteRenderer ashleySR;
+
     protected override void Awake()
     {
         base.Awake();
+    }
+
+    private void Start()
+    {
+       ashleySR = GetComponent<SpriteRenderer>();   
     }
     private void Update()
     {
@@ -22,8 +30,8 @@ public class AshleyEnemy : Enemy
 
         if (isEnemyReactionOn)
         {
-            //chnage to the shocked ashley
-            Debug.Log("Ashley is shocked!");
+            ashleySR.sprite = ReactionSprite;
+            isEnemyReactionOn = false;
         }
     }
     protected override void Move()

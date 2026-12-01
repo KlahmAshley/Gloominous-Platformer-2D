@@ -182,7 +182,7 @@ MonoBehaviour:
   rb: {fileID: -2148812533475887025}
   moveSpeed: 5
   enemyType: 0
-  player: {fileID: 0}
+  player: {fileID: 5281701508415888908}
   projectile: {fileID: 2818324358193608120, guid: 3dcd2e593d44fa943b4b650c31a2efe8, type: 3}
   projectileSpawnPoint: {fileID: 8604351964927675739}
   stopRange: 10
@@ -193,6 +193,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   fireRate: 10
+  ReactionSprite: {fileID: 2140228993893829488, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
+  zachSR: {fileID: 4486973699536956183}
 --- !u!95 &3025892047563994071
 Animator:
   serializedVersion: 7

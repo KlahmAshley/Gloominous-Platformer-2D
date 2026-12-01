@@ -19,6 +19,9 @@ public class ZachEnemy : Enemy
 
     private OrbCollision orbCollision;
     private bool isEnemyReactionOn;
+
+    public Sprite ReactionSprite;
+    public SpriteRenderer zachSR;
     protected override void Awake()
     {
         base.Awake();
@@ -31,6 +34,12 @@ public class ZachEnemy : Enemy
             }
         }
     }
+
+    private void Start()
+    {
+        zachSR = GetComponent<SpriteRenderer>();
+    }
+    
     void Update()
     {
         Move();
@@ -39,7 +48,8 @@ public class ZachEnemy : Enemy
 
         if (isEnemyReactionOn)
         {
-            //chnage to the sad zach
+            zachSR.sprite = ReactionSprite;
+            isEnemyReactionOn = false;
         }
     }
     protected override void Move()
