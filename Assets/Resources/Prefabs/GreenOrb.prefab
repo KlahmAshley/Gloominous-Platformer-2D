@@ -139,7 +139,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerSprite: {fileID: 8689416385624210970, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
-  GreenPlayer: {fileID: -8827038716448230306, guid: e0d054fe99741e349b331d0f648b001b, type: 3}
 --- !u!95 &1928682291332911471
 Animator:
   serializedVersion: 7

@@ -39,6 +39,16 @@ public class JumpCommand : ICommandPlus
         }
     }
 }
+public class ShootCommand : ICommandPlus
+{
+    public void Execute(GameObject obj)
+    {
+        if (obj.TryGetComponent(out PlayerMovement p))
+        {
+            p.ExecuteShoot();
+        }
+    }
+}
 public class NonCommand : ICommandPlus
 {
     public void Execute(GameObject obj)

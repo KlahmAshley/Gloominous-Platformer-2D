@@ -106,7 +106,7 @@ public class ZachEnemy : Enemy
             Instantiate(projectile, projectileSpawnPoint.position, Quaternion.identity);
         }
     }
-    override protected void Die()
+    override public void Die()
     {
         base.Die();
     }

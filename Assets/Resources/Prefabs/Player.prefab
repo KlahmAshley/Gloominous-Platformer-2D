@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 7857938352423953395}
   - component: {fileID: 6953611185281359742}
   - component: {fileID: 3054252581675637110}
+  - component: {fileID: 3984572550002844967}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -147,6 +148,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   deathBarrierY: -12
+  skinColour: {fileID: 8166881919853294929}
+  facingDir: {x: 1, y: 0}
   animator: {fileID: 3054252581675637110}
   deathSound: {fileID: 0}
   jumpSound: {fileID: 0}
@@ -179,6 +182,15 @@ MonoBehaviour:
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 558e3b8f-6d88-434f-a7aa-0f79d57ec3d4
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  shootAction:
+    m_Name: Shoot
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b597d2c5-c9a9-464d-a2d6-589ea6b21dbd
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -248,9 +260,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerSprite: {fileID: 8689416385624210970}
-  redPlayer: {fileID: 4241836251007435, guid: e0d054fe99741e349b331d0f648b001b, type: 3}
-  greenPlayer: {fileID: -8827038716448230306, guid: e0d054fe99741e349b331d0f648b001b, type: 3}
-  bluePlayer: {fileID: -3202927679093802910, guid: e0d054fe99741e349b331d0f648b001b, type: 3}
+  red: {r: 1, g: 0, b: 0, a: 1}
+  green: {r: 0, g: 1, b: 0, a: 1}
+  blue: {r: 0, g: 0, b: 1, a: 1}
   orbCounter: {fileID: 0}
   remainingOrbs: 8
   collected: 0
@@ -260,6 +272,7 @@ MonoBehaviour:
   greenP: {fileID: 3819296022880137587, guid: d7a704a3889828a41bae597e8ae1f294, type: 3}
   blueP: {fileID: 3819296022880137587, guid: 776142cbfe6e1ef40abef4ec28afd954, type: 3}
   currentP: {fileID: 0}
+  characterColor: {r: 1, g: 1, b: 1, a: 1}
   pTransform: {fileID: 2639586076621535498}
 --- !u!114 &5923443463817027049
 MonoBehaviour:
@@ -325,6 +338,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3984572550002844967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3169433476716986418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 860d304b76630804792877d99d92de62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chamberSize: 3
 --- !u!1 &3696514281982937332
 GameObject:
   m_ObjectHideFlags: 0
