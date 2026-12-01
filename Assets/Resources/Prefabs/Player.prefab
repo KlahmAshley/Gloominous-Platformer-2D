@@ -149,6 +149,7 @@ MonoBehaviour:
     m_Bits: 64
   deathBarrierY: -12
   skinColour: {fileID: 8166881919853294929}
+  facingDir: {x: 1, y: 0}
   animator: {fileID: 3054252581675637110}
   deathSound: {fileID: 0}
   jumpSound: {fileID: 0}
@@ -349,6 +350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 860d304b76630804792877d99d92de62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  chamberSize: 3
 --- !u!1 &3696514281982937332
 GameObject:
   m_ObjectHideFlags: 0
