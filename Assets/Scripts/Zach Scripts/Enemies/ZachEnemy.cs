@@ -20,6 +20,12 @@ public class ZachEnemy : Enemy
     public float fireRate = 1.5f;
     private float nextFireTime = 0f;
     private Projectile typeObject = new Projectile();
+
+    private OrbCollision orbCollision;
+    private bool isEnemyReactionOn;
+
+    public Sprite ReactionSprite;
+    public SpriteRenderer zachSR;
     protected override void Awake()
     {
         base.Awake();
@@ -36,18 +42,30 @@ public class ZachEnemy : Enemy
             bulletPool = GameObject.Find("BulletPool")?.GetComponent<ObjectPool>();
         }
     }
+
+    private void Start()
+    {
+        zachSR = GetComponent<SpriteRenderer>();
+    }
+    
     void Update()
     {
         Move();
         CheckDistance();
         FacePlayer();
         nextFireTime += Time.deltaTime;
-        Debug.Log("nextFireTime: " + nextFireTime);
+
+        if (isEnemyReactionOn)
+        {
+            zachSR.sprite = ReactionSprite;
+            isEnemyReactionOn = false;
+        }
     }
     protected override void Move()
     {
 
     }
+
     private void CheckDistance()
     {
         //hitLeft = Physics2D.Raycast(groundCheckLeft.position, Vector2.down, 0.2f, groundLayer);
@@ -66,13 +84,14 @@ public class ZachEnemy : Enemy
         //}
         //else
         //{
-            if (nextFireTime >= fireRate)
-            {
-                Shoot();
-                nextFireTime = 0f;
-            }
+        if (nextFireTime >= fireRate)
+        {
+            Shoot();
+            nextFireTime = 0f;
+        }
         //}
     }
+
     public void FacePlayer()
     {
         if (player != null)
@@ -91,6 +110,7 @@ public class ZachEnemy : Enemy
             }
         }
     }
+
     void Shoot()
     {
         GameObject bullet = null;
@@ -118,13 +138,29 @@ public class ZachEnemy : Enemy
             }
         }
     }
-    override protected void Die()
+
+    override public void Die()
     {
         base.Die();
     }
+
     IEnumerator DisableAfterTime(GameObject bullet, float lifeTime)
     {
         yield return new WaitForSeconds(lifeTime);
         bulletPool.ReturnObject(bullet);
+    }
+
+    public override void Notify(Subject subject)
+    {
+        if (!orbCollision)
+        {
+            orbCollision = subject.GetComponent<OrbCollision>();
+        }
+
+        if (orbCollision)
+        {
+            isEnemyReactionOn = orbCollision.IsEnemyReactionOn;
+        }
+
     }
 }

@@ -18,11 +18,10 @@ public abstract class Enemy : MonoBehaviour
     {
 
     }
-    protected virtual void Die()
+    public virtual void Die()
     {
-        if (gameObject.transform.position.y < -6f)
-        {
-            Destroy(gameObject);
-        }
+        Destroy(gameObject);
     }
+
+    public abstract void Notify(Subject subject);
 }

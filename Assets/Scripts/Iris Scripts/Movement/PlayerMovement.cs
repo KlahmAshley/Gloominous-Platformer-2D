@@ -10,9 +10,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputReader inputReader;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] float deathBarrierY = -6f;
+    [SerializeField] OrbCollision skinColour;
     Rigidbody2D rb;
+    BulletSpawner gun;
     float horizontalInput;
     int hp = 1;
+    public Vector2 facingDir = Vector2.right;
+
+    public Animator animator;
+
+
+
 
     //Ashley Changes: Adding my Audio references and calls, I am going to create a seoerate script to handle orb counter + scene changing for cleaner code!
     public AudioSource deathSound;
@@ -22,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        gun = GetComponent<BulletSpawner>();
     }
 
     void Start()
@@ -29,6 +38,9 @@ public class PlayerMovement : MonoBehaviour
         AudioManager audioManager = Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
         deathSound = audioManager.deathSound;
         jumpSound = audioManager.jumpSound;
+        animator.SetBool("IsIdle", true);
+        animator.SetBool("IsWalk", false);
+        animator.SetBool("IsJump", false);
     }
 
     void Update()
@@ -41,6 +53,17 @@ public class PlayerMovement : MonoBehaviour
         {
             Die();
         }
+
+        if (!IsGrounded())
+        {
+            animator.SetBool("IsIdle", false);
+            animator.SetBool("IsWalk", false);
+            animator.SetBool("IsJump", true);
+        }
+        else
+        {
+            animator.SetBool("IsJump", false);
+        }
     }
 
     void FixedUpdate()
@@ -52,11 +75,27 @@ public class PlayerMovement : MonoBehaviour
     {
         if (moveDir != 0)
         {
+            facingDir = new Vector2(moveDir, 0);
             GetComponent<SpriteRenderer>().flipX = moveDir > 0;
         }
+        if (moveDir != 0 && IsGrounded())
+        {
+            animator.SetBool("IsIdle", false);
+            animator.SetBool("IsWalk", true);
+            animator.SetBool("IsJump", false);
+        }
+        else if(moveDir == 0 && IsGrounded())
+        {
+            animator.SetBool("IsIdle", true);
+            animator.SetBool("IsWalk", false);
+            animator.SetBool("IsJump", false);
+        }
+
         Vector2 velocity = rb.linearVelocity;
         velocity.x = moveDir * moveSpeed;
         rb.linearVelocity = velocity;
+    
+
     }
     public void SetHorizontal(float dir)
     {
@@ -66,9 +105,21 @@ public class PlayerMovement : MonoBehaviour
     {
         if (IsGrounded())
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce); 
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             AudioManager.Instance.PlaySound(jumpSound);
+            animator.SetBool("IsJump", true);
+            animator.SetBool("IsWalk", false);
+            animator.SetBool("IsIdle", false);
 
+        }
+    }
+
+    public void ExecuteShoot()
+    {
+        if (skinColour.characterColor != Color.white)
+        {
+            gun.Shoot(skinColour.characterColor);
+            skinColour.SetColour(Color.white);
         }
     }
 

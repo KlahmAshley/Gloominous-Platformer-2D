@@ -16,6 +16,12 @@ public class IrisEnemy : Enemy
 
     private float boostTimer;
     private bool isBoosting;
+
+    private OrbCollision orbCollision;
+    private bool isEnemyReactionOn;
+
+    public Sprite ReactionSprite;
+    public SpriteRenderer irisSR;
     protected override void Awake()
     {
         base.Awake();
@@ -32,7 +38,12 @@ public class IrisEnemy : Enemy
             }
         }
     }
-
+ 
+    private void Start()
+    {
+        irisSR = GetComponent<SpriteRenderer>();
+    }
+   
     // Update is called once per frame
     void Update()
     {
@@ -47,6 +58,13 @@ public class IrisEnemy : Enemy
             isBoosting = false;
             rb.gravityScale = fallingGrav;
         }
+
+        if (isEnemyReactionOn)
+        {
+            irisSR.sprite = ReactionSprite;
+            isEnemyReactionOn = false;
+        }
+
     }
     private void FixedUpdate()
     {
@@ -73,12 +91,26 @@ public class IrisEnemy : Enemy
         float directionX = Mathf.Sign(target.position.x - transform.position.x);
         rb.linearVelocity = new Vector2(directionX * horizontal, boostForce);
     }
-    override protected void Die()
+    override public void Die()
     {
         base.Die();
     }
     void Sink()
     {
+
+    }
+
+    public override void Notify(Subject subject)
+    {
+        if (!orbCollision)
+        {
+            orbCollision = subject.GetComponent<OrbCollision>();
+        }
+
+        if (orbCollision)
+        {
+            isEnemyReactionOn = orbCollision.IsEnemyReactionOn;
+        }
 
     }
 }
