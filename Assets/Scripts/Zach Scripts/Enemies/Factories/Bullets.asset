@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6750404d245a1f4d81bad14b528d162, type: 3}
   m_Name: Bullets
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 8515559539045732786, guid: 3dcd2e593d44fa943b4b650c31a2efe8, type: 3}
+  prefab: {fileID: 2818324358193608120, guid: 3dcd2e593d44fa943b4b650c31a2efe8, type: 3}
