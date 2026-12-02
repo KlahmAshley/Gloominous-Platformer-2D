@@ -1,22 +1,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-//https://www.youtube.com/watch?v=3EGXrJRCWLg: reference for object pooling
-
 public class ObjectPool : MonoBehaviour
 {
-    [SerializeField] public ObjectFactory Factory;
+    [SerializeField] private ProjectileFactory projectileFactory;
+    public GameObject projectilePrefab;
     private Queue<GameObject> objectPool = new Queue<GameObject>();
-    public bool isBad = false;
+    bool isBad = false;
 
-    public void Update()
+    private void Update()
     {
         if (Input.GetKeyDown(KeyCode.B))
         {
             isBad = !isBad;
+            Debug.Log("using bad mode: " + isBad);
         }
     }
-    public GameObject GetObject(MonoBehaviour type)
+    public GameObject GetObject()
     {
         if (objectPool.Count > 0)
         {
@@ -24,28 +24,19 @@ public class ObjectPool : MonoBehaviour
             obj.SetActive(true);
             return obj;
         }
+        if (!isBad)
+        {
+            return projectileFactory.Create();
+        }
         else
         {
-            GameObject obj = Factory.Create();
-            obj.AddComponent(type.GetType());
-            return obj;
+            return Instantiate(projectilePrefab);
         }
-        //else
-        //{
-        //    return Instantiate(projectilePrefab);
-        //}
     }
 
     public void ReturnObject(GameObject obj)
     {
-        if (!isBad)
-        {
-            obj.SetActive(false);
-            objectPool.Enqueue(obj);
-        }
-        else
-        {
-            Destroy(obj);
-        }
+        obj.SetActive(false);
+        objectPool.Enqueue(obj);
     }
 }

@@ -19,7 +19,6 @@ public class ZachEnemy : Enemy
     RaycastHit2D hitRight;
     public float fireRate = 1.5f;
     private float nextFireTime = 0f;
-    private Projectile typeObject = new Projectile();
     protected override void Awake()
     {
         base.Awake();
@@ -31,10 +30,6 @@ public class ZachEnemy : Enemy
                 player = playerObj.transform;
             }
         }
-        if (bulletPool == null)
-        {
-            bulletPool = GameObject.Find("BulletPool")?.GetComponent<ObjectPool>();
-        }
     }
     void Update()
     {
@@ -42,7 +37,6 @@ public class ZachEnemy : Enemy
         CheckDistance();
         FacePlayer();
         nextFireTime += Time.deltaTime;
-        Debug.Log("nextFireTime: " + nextFireTime);
     }
     protected override void Move()
     {
@@ -93,17 +87,9 @@ public class ZachEnemy : Enemy
     }
     void Shoot()
     {
-        GameObject bullet = null;
         if (bulletPool != null && projectileSpawnPoint != null)
         {
-            if (!bulletPool.isBad)
-            {
-                bullet = bulletPool.GetObject(typeObject);
-            }
-            else
-            {
-                bullet = Instantiate(projectile, projectileSpawnPoint.position, Quaternion.identity);
-            }
+            GameObject bullet = bulletPool.GetObject();
             bullet.transform.position = projectileSpawnPoint.position;
             bullet.transform.rotation = Quaternion.identity;
 
