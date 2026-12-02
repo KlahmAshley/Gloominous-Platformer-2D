@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.4359405, y: 0.7755394, z: 0}
-  m_LocalScale: {x: 5.5, y: 5.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9047723545465224281}
@@ -83,12 +83,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -9076046234581796825, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
+  m_Sprite: {fileID: -1574711428, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.1, y: 0.11}
+  m_Size: {x: 0.32, y: 0.32}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -128,17 +128,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.003929198, y: -0.21414167}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.32, y: 0.32}
-    newSize: {x: 0.1, y: 0.11}
+    oldSize: {x: 2, y: 2}
+    newSize: {x: 0.32, y: 0.32}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.16, y: 0.27}
+  m_Size: {x: 0.91440713, y: 1.6177169}
   m_EdgeRadius: 0
 --- !u!50 &-2148812533475887025
 Rigidbody2D:
@@ -185,6 +185,7 @@ MonoBehaviour:
   player: {fileID: 5281701508415888908}
   projectile: {fileID: 2818324358193608120, guid: 3dcd2e593d44fa943b4b650c31a2efe8, type: 3}
   projectileSpawnPoint: {fileID: 8604351964927675739}
+  bulletPool: {fileID: 0}
   stopRange: 10
   retreatRange: 5
   groundCheckLeft: {fileID: 9047723545465224281}
@@ -193,7 +194,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   fireRate: 10
-  ReactionSprite: {fileID: 2140228993893829488, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
+  ReactionSprite: {fileID: 1253294237, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
   zachSR: {fileID: 4486973699536956183}
 --- !u!95 &3025892047563994071
 Animator:
