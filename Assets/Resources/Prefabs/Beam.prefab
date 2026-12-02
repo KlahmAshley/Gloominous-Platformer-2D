@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f59306cdeeedc4444b08962985e1a4cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletSpeed: 1
+  bulletSpeed: 16
   lifeTime: 4
   bulletPool: {fileID: 0}
 --- !u!50 &5935912899091874311

@@ -193,7 +193,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  fireRate: 10
+  fireRate: 5
   ReactionSprite: {fileID: 1253294237, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
   zachSR: {fileID: 4486973699536956183}
 --- !u!95 &3025892047563994071
