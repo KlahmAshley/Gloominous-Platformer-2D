@@ -35,12 +35,16 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-        AudioManager audioManager = Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
-        deathSound = audioManager.deathSound;
-        jumpSound = audioManager.jumpSound;
         animator.SetBool("IsIdle", true);
         animator.SetBool("IsWalk", false);
         animator.SetBool("IsJump", false);
+        AudioManager audioManager = Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
+        deathSound = audioManager.deathSound;
+        jumpSound = audioManager.jumpSound;
+        if (deathSound != null)
+        {
+            print(deathSound);
+        }
     }
 
     void Update()
