@@ -141,7 +141,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 Die();
             }
-            GetComponent<Transform>().localScale = Vector3.one * (hp*2 + 3.5f);
+            GetComponent<Transform>().localScale = Vector3.one * (hp*0.25f + 0.75f);
         }
     }
 
