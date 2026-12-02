@@ -19,6 +19,7 @@ public class ZachEnemy : Enemy
     RaycastHit2D hitRight;
     public float fireRate = 1.5f;
     private float nextFireTime = 0f;
+    private Projectile typeObject = new Projectile();
 
     private OrbCollision orbCollision;
     private bool isEnemyReactionOn;
@@ -35,6 +36,10 @@ public class ZachEnemy : Enemy
             {
                 player = playerObj.transform;
             }
+        }
+        if (bulletPool == null)
+        {
+            bulletPool = GameObject.Find("BulletPool")?.GetComponent<ObjectPool>();
         }
     }
 
@@ -108,9 +113,17 @@ public class ZachEnemy : Enemy
 
     void Shoot()
     {
+        GameObject bullet = null;
         if (bulletPool != null && projectileSpawnPoint != null)
         {
-            GameObject bullet = bulletPool.GetObject();
+            if (!bulletPool.isBad)
+            {
+                bullet = bulletPool.GetObject(typeObject);
+            }
+            else
+            {
+                bullet = Instantiate(projectile, projectileSpawnPoint.position, Quaternion.identity);
+            }
             bullet.transform.position = projectileSpawnPoint.position;
             bullet.transform.rotation = Quaternion.identity;
 
