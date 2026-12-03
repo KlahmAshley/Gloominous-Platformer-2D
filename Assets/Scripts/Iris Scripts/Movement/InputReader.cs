@@ -21,6 +21,10 @@ public class InputReader : MonoBehaviour
     private ICommandPlus nonCommand = new NonCommand();
     private ICommandPlus shootCommand = new ShootCommand();
 
+    float fixedWalkInput;
+    bool bufferedJump = false;
+    bool bufferedShot = false;
+
     //private Dictionary<KeyCode, ICommandPlus> keyBindings = new Dictionary<KeyCode, ICommandPlus>();
     //private ICommand pauseCommand = new PauseCommand(gameManager);
 
@@ -60,14 +64,10 @@ public class InputReader : MonoBehaviour
         shootAction.Disable();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (isPlayback)
         {
-            if (jumpAction.WasPressedThisFrame())
-            {
-                Object.FindFirstObjectByType<SceneChanger>().GetComponent<SceneChanger>().LoadReplayScene();
-            }
             if (frameCount < inputRecording.Count)
             {
                 inputData = inputRecording[frameCount];
@@ -82,14 +82,33 @@ public class InputReader : MonoBehaviour
         {
             inputData = new InputRoot
             {
-                walkInput = walkAction.ReadValue<float>(),
-                jumpPressed = jumpAction.WasPressedThisFrame(),
-                shootPressed = shootAction.WasPressedThisFrame()
+                walkInput = fixedWalkInput,
+                jumpPressed = bufferedJump,
+                shootPressed = bufferedShot
             };
+            bufferedJump = false;
+            bufferedShot = false;
             inputRecording.Add(inputData);
             ProcessData(inputData);
         }
         frameCount++;
+    }
+
+    private void Update()
+    {
+        if (isPlayback)
+        {
+            if (jumpAction.WasPressedThisFrame())
+            {
+                Object.FindFirstObjectByType<SceneChanger>().GetComponent<SceneChanger>().LoadReplayScene();
+            }
+        }
+        else
+        {
+            fixedWalkInput = walkAction.ReadValue<float>();
+            bufferedJump |= jumpAction.WasPressedThisFrame();
+            bufferedShot |= shootAction.WasPressedThisFrame();
+        }
     }
 
     private void ProcessData(InputRoot data)
