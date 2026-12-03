@@ -1,9 +1,11 @@
 using UnityEngine;
+using System;
 
 public class PowerupCollider : MonoBehaviour
 {
     [SerializeField] PlayerMovement player;
     public AudioSource powerUpSound;
+    public static event Action Pickup;
 
     void Awake()
     {
@@ -12,7 +14,7 @@ public class PowerupCollider : MonoBehaviour
             player = GetComponent<PlayerMovement>();
         }
 
-        AudioManager audioManager = Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
+        AudioManager audioManager = UnityEngine.Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
         powerUpSound = audioManager.powerUpSound;
     }
 
@@ -20,18 +22,21 @@ public class PowerupCollider : MonoBehaviour
     {
         if (collision.CompareTag("SpeedPower"))
         {
+            Pickup?.Invoke();
             AudioManager.Instance.PlaySound(powerUpSound);
             player.moveSpeed += 4;
             collision.gameObject.SetActive(false);
         }
         else if (collision.CompareTag("JumpPower"))
         {
+            Pickup?.Invoke();
             AudioManager.Instance.PlaySound(powerUpSound);
             player.jumpForce += 3;
             collision.gameObject.SetActive(false);
         }
         else if (collision.CompareTag("BigPower"))
         {
+            Pickup?.Invoke();
             AudioManager.Instance.PlaySound(powerUpSound);
             player.ChangeHealth(1);
             collision.gameObject.SetActive(false);
