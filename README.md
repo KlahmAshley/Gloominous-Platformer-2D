@@ -1,3 +1,128 @@
+**Game Engine Design & Implementation Project Final**
+--------------------------------------
+**Game Design Pattern improvements:**
+
+By: Ashley 
+
+Explanation:
+
+Screenshots:
+
+
+**Implementation 2 : Bullet Pool for Player**
+By: Iris
+
+Explanation:
+
+Screenshots:
+
+
+
+**Implementation 3 : Enemy Pooling**
+By: Zach
+
+Explanation:
+
+Screenshots:
+
+
+**General Game Improvements:**
+
+By: Ashley
+
+**INCLUDE ART SCREENSHOTS HERE FROM GAME
+
+
+**Optimization GDP**
+
+**Implementation 1 : Object Pooling for Hat Command Pattern**
+By: Ashley 
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+
+**Implementation 2 : Bullet Pool for Player**
+By: Iris
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+
+**Implementation 3 : Enemy Pooling**
+By: Zach
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+-------------------------------------------------------------------------------------------
+**Observer & State**
+
+**Implementation 1 : Enemy Reaction (Observer)**
+By: Ashley 
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+
+**Implementation 2 : Achivement System (Observer)**
+By: Iris
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+
+**Implementation 3 : **
+By: Zach
+
+Explanation:
+
+Flowchart/UML/Pseudocode:
+
+--------------------------------------------------------------
+
+Profiling:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------------------
+
+
 **Game Engine Design & Implementation Project Check-In**
 --------------------------------------
 **Group Formation:**
