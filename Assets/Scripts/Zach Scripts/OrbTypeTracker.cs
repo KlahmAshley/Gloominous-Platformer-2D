@@ -8,11 +8,19 @@ public class OrbTypeTracker : Singleton<OrbTypeTracker>
     private void OnEnable()
     {
         OrbCollision.OnColourChanged += UpdateColour;
+        PlayerMovement.OnColourChanged += UpdateColour;
     }
 
     private void UpdateColour(string orbColor)
     {
-        orbText = GameObject.Find("OrbText").GetComponent<TextMeshProUGUI>();
-        orbText.text = "Orb: " + orbColor.Insert(orbColor.IndexOf('O'), " ");
+        if (orbColor != "White")
+        {
+            orbText = GameObject.Find("OrbText").GetComponent<TextMeshProUGUI>();
+            orbText.text = "Orb: " + orbColor.Insert(orbColor.IndexOf('O'), " ");
+        }
+        else
+        {
+            orbText.text = "Orb: None";
+        }
     }
 }

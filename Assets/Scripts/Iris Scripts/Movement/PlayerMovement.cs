@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -11,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] float deathBarrierY = -6f;
     [SerializeField] OrbCollision skinColour;
+    public static event Action<string> OnColourChanged;
     Rigidbody2D rb;
     BulletSpawner gun;
     float horizontalInput;
@@ -120,6 +123,7 @@ public class PlayerMovement : MonoBehaviour
             gun.Shoot(skinColour.characterColor);
             skinColour.characterColor = Color.white;
             skinColour.SetColour(Color.white);
+            OnColourChanged.Invoke("White");
         }
     }
 

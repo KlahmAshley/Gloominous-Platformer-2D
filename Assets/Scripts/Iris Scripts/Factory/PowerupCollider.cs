@@ -6,6 +6,8 @@ public class PowerupCollider : MonoBehaviour
     [SerializeField] PlayerMovement player;
     public AudioSource powerUpSound;
     public static event Action Pickup;
+    public static event Action<string> collected;
+
 
     void Awake()
     {
