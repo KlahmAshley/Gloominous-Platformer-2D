@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 6953611185281359742}
   - component: {fileID: 3054252581675637110}
   - component: {fileID: 3984572550002844967}
+  - component: {fileID: 8139506444554552513}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -286,7 +287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4913a4100f0fb548848dbf17d5930dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  funnyHat: {fileID: 7344257625209996580}
+  funnyHat: {fileID: 7251051959682223166, guid: 1c3c1f2be2cd2ec4eaf6e14295d893f7, type: 3}
 --- !u!114 &7857938352423953395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,6 +352,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   chamberSize: 3
+--- !u!114 &8139506444554552513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3169433476716986418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c284ad4da46e3554fa53a5e0d505efc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hat: {fileID: 7251051959682223166, guid: 1c3c1f2be2cd2ec4eaf6e14295d893f7, type: 3}
+  playerT: {fileID: 2639586076621535498}
 --- !u!1 &3696514281982937332
 GameObject:
   m_ObjectHideFlags: 0
