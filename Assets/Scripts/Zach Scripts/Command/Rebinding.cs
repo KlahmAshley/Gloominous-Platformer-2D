@@ -11,6 +11,8 @@ public class Rebinding : MonoBehaviour
     [SerializeField] private TextMeshProUGUI leftText;
     [SerializeField] private TextMeshProUGUI rightText;
     [SerializeField] private TextMeshProUGUI jumpText;
+    [SerializeField] private TextMeshProUGUI shootText;
+
 
     InputActionRebindingExtensions.RebindingOperation rebindingOperation;
 
@@ -32,6 +34,10 @@ public class Rebinding : MonoBehaviour
     public void JumpRebind()
     {
         Rebind("PlayerAction/Jump", GetJumpIndex("PlayerAction/Jump"), jumpText);
+    }
+    public void ShootRebind()
+    {
+        Rebind("PlayerAction/Shoot", GetJumpIndex("PlayerAction/Shoot"), shootText);
     }
 
     void Rebind(string actionName, int bindIndex, TextMeshProUGUI targetText)
@@ -80,6 +86,7 @@ public class Rebinding : MonoBehaviour
         UpdateLabel("PlayerAction/Walk", GetWalkIndex("PlayerAction/Walk", "negative"), leftText);
         UpdateLabel("PlayerAction/Walk", GetWalkIndex("PlayerAction/Walk", "positive"), rightText);
         UpdateLabel("PlayerAction/Jump", GetJumpIndex("PlayerAction/Jump"), jumpText);
+        UpdateLabel("PlayerAction/Shoot", GetJumpIndex("PlayerAction/Shoot"), shootText);
     }
 
     private void UpdateLabel(string actionName, int bindIndex, TextMeshProUGUI targetText)
