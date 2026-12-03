@@ -10,12 +10,14 @@ public class CommandTest : MonoBehaviour
         {
             ICommand command = new HatCommand(toggleFunnyHat);
             Invoker.ExecuteCommand(command); //making the hat show uppp
+           // Debug.Log("L on Frame: " + Time.frameCount); //see what frame L was pressed
 
         }
 
         if (Input.GetKeyDown(KeyCode.H))
         {
             Invoker.UndoCommand();
+          //  Debug.Log("H on Frame: " + Time.frameCount); //see what frame H was pressed
         }
     }
 
