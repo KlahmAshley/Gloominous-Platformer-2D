@@ -42,7 +42,7 @@ public class HatPool : MonoBehaviour
         Hats h = p.GetComponent<Hats>();
 
         p.name = "FunnyHats";
-        h.Pool = hatPool;
+        h.Pool = hatpool;
 
         return h;
 
@@ -60,11 +60,13 @@ public class HatPool : MonoBehaviour
     private void OnTakeFromPool(Hats p) //On Get
     {
         p.gameObject.SetActive(true);
+        p.transform.localPosition = Vector2.zero;
     }
 
-    public Hats SpawnHat()
+    public Hats SpawnHat(Vector2 stackheight)
     {
         Hats h = hatPool.Get();
+        h.transform.localPosition = stackheight;
         return h;
 
     }

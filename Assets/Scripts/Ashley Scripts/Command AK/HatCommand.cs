@@ -3,6 +3,7 @@ using UnityEngine;
 public class HatCommand : ICommand
 {//hat command is like move command 
     ////THIS CODE IS FROM UNITY Level up your code with design patterns and SOLID
+   
     private ToggleFunnyHat toggleFunnyHat;
     private bool IsHatOn;
   
@@ -13,12 +14,14 @@ public class HatCommand : ICommand
 
     public void Execute()
     {
-        toggleFunnyHat.Toggle(IsHatOn);
+        toggleFunnyHat.HatOn();
+        // toggleFunnyHat.Toggle(IsHatOn); //OLD CODE FOR SETTING ACTIVE/UNACTIVE
     }
 
     public void Undo()
     {
-        toggleFunnyHat.Toggle(!IsHatOn);
+        toggleFunnyHat.HatOff();
+        //  toggleFunnyHat.Toggle(!IsHatOn); //OLD CODE FOR SETTING ACTIVE/UNACTIVE
     }
 
 

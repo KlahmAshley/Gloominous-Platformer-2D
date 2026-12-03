@@ -5,7 +5,7 @@ public class Hats : MonoBehaviour
 {
     public IObjectPool<Hats> Pool { get; set; }
 
-    private void ReturnToPool()
+    public void ReturnToPool()
     {
         Pool.Release(this);
     }

@@ -6,14 +6,14 @@ public class CommandTest : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKey(KeyCode.L))
+        if(Input.GetKeyDown(KeyCode.L))
         {
             ICommand command = new HatCommand(toggleFunnyHat);
             Invoker.ExecuteCommand(command); //making the hat show uppp
 
         }
 
-        if (Input.GetKey(KeyCode.H))
+        if (Input.GetKeyDown(KeyCode.H))
         {
             Invoker.UndoCommand();
         }
