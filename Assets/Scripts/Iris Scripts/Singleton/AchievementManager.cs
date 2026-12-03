@@ -124,8 +124,6 @@ public class AchievementManager : Singleton<AchievementManager>
         {
             AddBufferedAchievement("Perfect!");
         }
-        print(powerupsGotTotal);
-        print(enemiesKilledTotal);
         if (powerupsGotTotal >= 21)
         {
             AddBufferedAchievement("All-Powerful");
