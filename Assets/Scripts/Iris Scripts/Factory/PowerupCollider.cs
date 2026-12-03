@@ -6,7 +6,7 @@ public class PowerupCollider : MonoBehaviour
     [SerializeField] PlayerMovement player;
     public AudioSource powerUpSound;
     public static event Action Pickup;
-    public static event Action<string> collected;
+    public static event Action<string> Collected;
 
 
     void Awake()
@@ -28,6 +28,8 @@ public class PowerupCollider : MonoBehaviour
             AudioManager.Instance.PlaySound(powerUpSound);
             player.moveSpeed += 4;
             collision.gameObject.SetActive(false);
+            Collected.Invoke("Speed");
+            
         }
         else if (collision.CompareTag("JumpPower"))
         {
@@ -35,6 +37,7 @@ public class PowerupCollider : MonoBehaviour
             AudioManager.Instance.PlaySound(powerUpSound);
             player.jumpForce += 3;
             collision.gameObject.SetActive(false);
+            Collected.Invoke("Jump");
         }
         else if (collision.CompareTag("BigPower"))
         {
@@ -42,6 +45,7 @@ public class PowerupCollider : MonoBehaviour
             AudioManager.Instance.PlaySound(powerUpSound);
             player.ChangeHealth(1);
             collision.gameObject.SetActive(false);
+            Collected.Invoke("Big");
         }
     }
 }

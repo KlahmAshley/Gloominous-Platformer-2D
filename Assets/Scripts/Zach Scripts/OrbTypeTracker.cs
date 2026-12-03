@@ -13,9 +13,9 @@ public class OrbTypeTracker : Singleton<OrbTypeTracker>
 
     private void UpdateColour(string orbColor)
     {
-        if (orbColor != "White")
+        orbText = GameObject.Find("OrbText").GetComponent<TextMeshProUGUI>();
+        if (orbColor != "White" || orbColor != null)
         {
-            orbText = GameObject.Find("OrbText").GetComponent<TextMeshProUGUI>();
             orbText.text = "Orb: " + orbColor.Insert(orbColor.IndexOf('O'), " ");
         }
         else

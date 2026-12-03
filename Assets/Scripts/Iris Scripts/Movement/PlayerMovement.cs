@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float deathBarrierY = -6f;
     [SerializeField] OrbCollision skinColour;
     public static event Action<string> OnColourChanged;
+    public static event Action healthChanged;
     Rigidbody2D rb;
     BulletSpawner gun;
     float horizontalInput;
@@ -146,6 +147,10 @@ public class PlayerMovement : MonoBehaviour
                 Die();
             }
             GetComponent<Transform>().localScale = Vector3.one * (hp*0.25f + 0.75f);
+        }
+        if (change < 0)
+        {
+            healthChanged.Invoke();
         }
     }
 
