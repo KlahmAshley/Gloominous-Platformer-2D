@@ -198,7 +198,7 @@ public class OrbCollision : Subject
             if (SceneChanger.Instance.current_level == 3)
             {
                 GameOver?.Invoke();
-                SceneChanger.Instance.SetSceneByName("Scene3");
+                SceneChanger.Instance.SetSceneByName("MainMenu");
             }
             else
             {
