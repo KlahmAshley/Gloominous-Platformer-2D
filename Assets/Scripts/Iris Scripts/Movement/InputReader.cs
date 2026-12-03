@@ -38,6 +38,7 @@ public class InputReader : MonoBehaviour
         walkAction = inputActions.FindAction("PlayerAction/Walk");
         jumpAction = inputActions.FindAction("PlayerAction/Jump");
         shootAction = inputActions.FindAction("PlayerAction/Shoot");
+
         SceneChanger sceneChanger = Object.FindFirstObjectByType<SceneChanger>().GetComponent<SceneChanger>();
         if (sceneChanger.isReplay)
         {

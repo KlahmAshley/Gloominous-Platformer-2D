@@ -702,6 +702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed3d47c203eaeaf4a894ac75d7026929, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speedLevel: {fileID: 0}
 --- !u!1 &927447186
 GameObject:
   m_ObjectHideFlags: 0
@@ -18559,10 +18560,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f5e79d9f45b83547a8454b36ce4ee1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  inputActions: {fileID: -944628639613478452, guid: e637f11415715d046b785d7e1207aa5c, type: 3}
   isGameOver: 0
   isGamePaused: 0
   MainMenu: 1
   timeRemaining: 0
+  pause:
+    m_Name: Pause
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 99aacc17-7d38-4de1-a092-06558f2eb941
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
 --- !u!4 &1746030096
 Transform:
   m_ObjectHideFlags: 0

@@ -59,12 +59,12 @@ public class NonCommand : ICommandPlus
         }
     }
 }
-public class PauseCommand : ICommandPlus
-{
-    //public KeyCode defaultKey = KeyCode.Escape;
-    public void Execute(GameObject obj)
-    {
-        if (obj.TryGetComponent(out GameManager g))
-        g.PauseGame();
-    }
-}
+//public class PauseCommand : ICommandPlus
+//{
+//    //public KeyCode defaultKey = KeyCode.Escape;
+//    public void Execute(GameObject obj)
+//    {
+//        if (obj.TryGetComponent(out GameManager g))
+//        g.PauseGame();
+//    }
+//}

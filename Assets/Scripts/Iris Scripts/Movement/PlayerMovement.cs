@@ -97,9 +97,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 velocity = rb.linearVelocity;
         velocity.x = moveDir * moveSpeed;
         rb.linearVelocity = velocity;
-    
-
     }
+
     public void SetHorizontal(float dir)
     {
         horizontalInput = dir;
