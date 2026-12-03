@@ -53,7 +53,10 @@ public class PlayerMovement : MonoBehaviour
         {
             Die();
         }
+    }
 
+    void FixedUpdate()
+    {
         if (!IsGrounded())
         {
             animator.SetBool("IsIdle", false);
@@ -64,10 +67,6 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetBool("IsJump", false);
         }
-    }
-
-    void FixedUpdate()
-    {
         ExecuteWalk(horizontalInput);
     }
 
