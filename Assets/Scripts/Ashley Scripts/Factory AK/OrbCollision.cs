@@ -11,6 +11,7 @@ public class OrbCollision : Subject
     private ParticleObjectPoolALL particlePoolAll;
 
     public static event Action LevelOver;
+    public static event Action GameOver;
 
     public SpriteRenderer PlayerSprite;
 
@@ -81,14 +82,26 @@ public class OrbCollision : Subject
 
     private void ChangeParticles(GameObject changeP)
     {
-        if(currentP != null)
+        if (currentP != null)
         {
-         currentP.SetActive(false);
+            currentP.SetActive(false);
+        }
+        if (changeP == redP)
+        {
+            characterColor = Color.red;
+        }
+        else if (changeP == greenP)
+        {
+            characterColor = Color.green;
+        }
+        else if (changeP == blueP)
+        {
+            characterColor = Color.blue;
         }
         currentP = changeP;
-
         currentP.SetActive(true);
     }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
 
@@ -178,7 +191,15 @@ public class OrbCollision : Subject
         if (remainingOrbs == collected)
         {
             LevelOver?.Invoke();
-            SceneChanger.Instance.SetSceneByName("Scene2");
+            if (SceneChanger.Instance.current_level == 3)
+            {
+                GameOver?.Invoke();
+                SceneChanger.Instance.SetSceneByName("Scene3");
+            }
+            else
+            {
+                SceneChanger.Instance.SetSceneByInt(SceneChanger.Instance.current_level + 1);
+            }
         }
     }
 
