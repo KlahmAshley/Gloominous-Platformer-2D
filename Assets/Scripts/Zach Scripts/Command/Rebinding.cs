@@ -21,7 +21,7 @@ public class Rebinding : MonoBehaviour
 
     public void JumpRebind()
     {
-        Rebind("PlayerAction/Walk", GetJumpIndex("PlayerAction/Jump"));
+        Rebind("PlayerAction/Jump", GetJumpIndex("PlayerAction/Jump"));
     }
 
     void Rebind(string actionName, int bindIndex)

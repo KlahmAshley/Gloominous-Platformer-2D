@@ -20,6 +20,9 @@ public class StatsTracker : MonoBehaviour
         speedLevel = GameObject.Find("SpeedText").GetComponent<TextMeshProUGUI>();
         jumpLevel = GameObject.Find("JumpText").GetComponent<TextMeshProUGUI>();
         healthLevel = GameObject.Find("HealthText").GetComponent<TextMeshProUGUI>();
+        speed = 1;
+        jump = 1;
+        health = 1;
     }
     private void OnPowerUp(string powerUpType)
     {
