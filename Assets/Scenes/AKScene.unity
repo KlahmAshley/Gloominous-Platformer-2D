@@ -28550,6 +28550,10 @@ PrefabInstance:
       propertyPath: powerUpSound
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7344257625209996580, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8036594704447241609, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: jumpSound
       value: 

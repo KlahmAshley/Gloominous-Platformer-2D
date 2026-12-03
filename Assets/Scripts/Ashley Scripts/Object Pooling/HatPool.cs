@@ -23,8 +23,8 @@ public class HatPool : MonoBehaviour
                        OnReturnedToPool,
                     OnDestroyPoolObject,
                                    true,
-                    defaultCapacity: 1,
-                            maxSize: 1
+                    defaultCapacity: 25,
+                            maxSize: 25
                         );
             }
             return hatpool;
@@ -41,7 +41,7 @@ public class HatPool : MonoBehaviour
 
         Hats h = p.GetComponent<Hats>();
 
-        p.name = "Normal Particle";
+        p.name = "FunnyHats";
         h.Pool = hatPool;
 
         return h;
