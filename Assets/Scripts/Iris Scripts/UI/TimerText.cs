@@ -13,6 +13,6 @@ public class TimerText : MonoBehaviour
 
     void Update()
     {
-        GetComponent<TextMeshProUGUI>().text = gameManager.timeRemaining.ToString();
+        GetComponent<TextMeshProUGUI>().text = gameManager.timeRemaining.ToString("F2");
     }
 }

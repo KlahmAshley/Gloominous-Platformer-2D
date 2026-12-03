@@ -41,10 +41,6 @@ public class PlayerMovement : MonoBehaviour
         AudioManager audioManager = Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
         deathSound = audioManager.deathSound;
         jumpSound = audioManager.jumpSound;
-        if (deathSound != null)
-        {
-            print(deathSound);
-        }
     }
 
     void Update()

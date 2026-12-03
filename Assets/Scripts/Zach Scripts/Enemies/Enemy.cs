@@ -1,10 +1,11 @@
 using UnityEngine;
-
+using System;
 public abstract class Enemy : MonoBehaviour
 {
     [SerializeField] protected Rigidbody2D rb;
     public float moveSpeed = 5f;
     public EnemyType enemyType;
+    public static event Action Death;
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -20,6 +21,7 @@ public abstract class Enemy : MonoBehaviour
     }
     public virtual void Die()
     {
+        Death?.Invoke();
         Destroy(gameObject);
     }
 

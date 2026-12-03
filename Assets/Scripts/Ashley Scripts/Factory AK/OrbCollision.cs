@@ -215,7 +215,7 @@ public class OrbCollision : Subject
 
     }
 
-public void ToggleReact()
+    public void ToggleReact()
     {
         if (IsEnemyReactOn)
         {
