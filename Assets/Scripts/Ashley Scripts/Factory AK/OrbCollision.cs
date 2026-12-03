@@ -5,6 +5,8 @@ using System;
 
 public class OrbCollision : Subject
 {
+
+    public static event Action<String> OnColourChanged;
    // private ParticleSpawner particleSpawner;
     private OrbFactory orbFactory;
 
@@ -180,6 +182,7 @@ public class OrbCollision : Subject
             LevelOver?.Invoke();
             SceneChanger.Instance.SetSceneByName("Scene2");
         }
+        OnColourChanged?.Invoke(collision.tag.ToString());
     }
 
     

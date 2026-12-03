@@ -181,8 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: -2148812533475887025}
   moveSpeed: 5
-  enemyType: 0
-  player: {fileID: 5281701508415888908}
+  player: {fileID: 0}
   projectile: {fileID: 2818324358193608120, guid: 3dcd2e593d44fa943b4b650c31a2efe8, type: 3}
   projectileSpawnPoint: {fileID: 8604351964927675739}
   bulletPool: {fileID: 0}

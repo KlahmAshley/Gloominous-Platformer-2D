@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 //https://www.youtube.com/watch?v=3EGXrJRCWLg: reference for object pooling
 
@@ -16,7 +17,7 @@ public class ObjectPool : MonoBehaviour
             isBad = !isBad;
         }
     }
-    public GameObject GetObject(MonoBehaviour type)
+    public GameObject GetObject(Vector3 position)
     {
         if (objectPool.Count > 0)
         {
@@ -26,8 +27,7 @@ public class ObjectPool : MonoBehaviour
         }
         else
         {
-            GameObject obj = Factory.Create();
-            obj.AddComponent(type.GetType());
+            GameObject obj = Factory.Create(position);
             return obj;
         }
         //else

@@ -4,7 +4,6 @@ public abstract class Enemy : MonoBehaviour
 {
     [SerializeField] protected Rigidbody2D rb;
     public float moveSpeed = 5f;
-    public EnemyType enemyType;
     public static event Action Death;
     protected virtual void Awake()
     {

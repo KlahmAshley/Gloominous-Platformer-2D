@@ -5,8 +5,8 @@ public class ObjectFactory : ScriptableObject
 {
     [SerializeField] private GameObject prefab;
 
-    public GameObject Create()
+    public GameObject Create(Vector3 position)
     {
-        return Instantiate(prefab);
+        return Instantiate(prefab, position, Quaternion.identity);
     }
 }

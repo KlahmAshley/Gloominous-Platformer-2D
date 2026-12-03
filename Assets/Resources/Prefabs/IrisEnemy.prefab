@@ -178,7 +178,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 396791519470301816}
   moveSpeed: 5
-  enemyType: 2
   ignoreLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -188,7 +187,7 @@ MonoBehaviour:
   fallingGrav: 0.2
   normalGrav: 0.5
   maxFallSpeed: 1
-  target: {fileID: 4595875506279277412}
+  target: {fileID: 0}
   ReactionSprite: {fileID: -921440629, guid: ef00d887827db764b9bb6132d7ba1a3f, type: 3}
   irisSR: {fileID: 8912046207117915864}
 --- !u!95 &6769694366934138961

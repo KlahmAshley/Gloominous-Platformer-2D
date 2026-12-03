@@ -31,7 +31,7 @@ public class ZachEnemy : Enemy
         base.Awake();
         if (player == null)
         {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            GameObject playerObj = FindAnyObjectByType<PlayerMovement>().gameObject;
             if (playerObj != null)
             {
                 player = playerObj.transform;
@@ -118,7 +118,7 @@ public class ZachEnemy : Enemy
         {
             if (!bulletPool.isBad)
             {
-                bullet = bulletPool.GetObject(typeObject);
+                bullet = bulletPool.GetObject(transform.position);
             }
             else
             {
