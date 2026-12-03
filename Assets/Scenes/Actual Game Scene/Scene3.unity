@@ -1595,7 +1595,7 @@ Transform:
   m_GameObject: {fileID: 993265653}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 25.35, y: -4.71, z: 0}
+  m_LocalPosition: {x: 25.35, y: -2.72, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9112,6 +9112,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1628887430}
   - component: {fileID: 1628887429}
+  - component: {fileID: 1628887431}
   m_Layer: 0
   m_Name: PowerupPlacer
   m_TagString: Untagged
@@ -9146,6 +9147,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1628887431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628887427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a447298c8247f9d48b5f5232cc363593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  powerupFactory: {fileID: 1628887429}
 --- !u!1 &1632467657
 GameObject:
   m_ObjectHideFlags: 0
@@ -16554,6 +16568,7 @@ GameObject:
   - component: {fileID: 1839363474}
   - component: {fileID: 1839363473}
   - component: {fileID: 1839363472}
+  - component: {fileID: 1839363476}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -16679,6 +16694,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1839363476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839363471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8bbd111739e2a745a30e4f43a4eaceb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  smoothTime: 0.5
+  positionOffset: {x: 0, y: 0, z: -5}
+  topLeftBound: {fileID: 1796926600}
+  bottomRightBound: {fileID: 1295011270}
 --- !u!1 &1932178640
 GameObject:
   m_ObjectHideFlags: 0
@@ -29871,8 +29902,8 @@ Tilemap:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 2097802700}
   - {fileID: 1839363475}
+  - {fileID: 2097802700}
   - {fileID: 1816243072}
   - {fileID: 1753519679}
   - {fileID: 2099755889}
