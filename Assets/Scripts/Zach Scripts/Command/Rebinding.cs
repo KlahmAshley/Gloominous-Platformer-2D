@@ -37,7 +37,7 @@ public class Rebinding : MonoBehaviour
     }
     public void ShootRebind()
     {
-        Rebind("PlayerAction/Shoot", GetJumpIndex("PlayerAction/Shoot"), shootText);
+        Rebind("PlayerAction/Shoot", GetShootIndex("PlayerAction/Shoot"), shootText);
     }
 
     void Rebind(string actionName, int bindIndex, TextMeshProUGUI targetText)
@@ -53,11 +53,12 @@ public class Rebinding : MonoBehaviour
         }
 
         InputAction action = inputActions.FindAction(actionName);
+        InputAction tempAction = action;
         action.Disable();
 
         rebindingOperation = action.PerformInteractiveRebinding(bindIndex)
             .WithCancelingThrough("<Keyboard>/backspace")
-            .WithControlsExcluding("PlayerAction/Walk")
+            .WithControlsExcluding(tempAction.GetBindingDisplayString())
             .WithControlsExcluding("PlayerAction/Jump")
             .WithControlsExcluding("PlayerAction/Shoot")
             .OnComplete(operation =>
@@ -126,6 +127,19 @@ public class Rebinding : MonoBehaviour
             }
         }
 
+        return -1;
+    }
+
+    int GetShootIndex(string actionName)
+    {
+        InputAction action = inputActions.FindAction(actionName);
+        for (int i = 0; i < action.bindings.Count; i++)
+        {
+            if (!action.bindings[i].isComposite)
+            {
+                return i;
+            }
+        }
         return -1;
     }
 }
