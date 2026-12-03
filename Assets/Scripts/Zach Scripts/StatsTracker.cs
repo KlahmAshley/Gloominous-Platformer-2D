@@ -14,7 +14,6 @@ public class StatsTracker : MonoBehaviour
     {
         PowerupCollider.Collected += OnPowerUp;
         PlayerMovement.healthChanged += OnHealthDown;
-        speedLevel = GameObject.Find("SpeedText").GetComponent<TextMeshProUGUI>();
     }
     private void OnLevelWasLoaded(int level)
     {
