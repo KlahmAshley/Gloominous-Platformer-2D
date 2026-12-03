@@ -9,26 +9,37 @@ public class AchievementManager : Singleton<AchievementManager>
     string bufferedText = "";
     Timer timer = new Timer();
     List<string> remainingAchievements = new List<string>();
+    SceneChanger sceneMan;
 
     int shotsFired;
+    int timesDied;
+    int enemiesKilledInLevel;
 
     private void Start()
     {
         InitializeAchieves();
+        sceneMan = GameObject.FindFirstObjectByType<SceneChanger>();
         timer.TimesUp += TextVanish;
+        SceneChanger.PlayerDied += PlayerDeath;
         OrbCollision.LevelOver += CheckTimerChallenge;
         BulletSpawner.BulletShot += ShotFired;
+        Enemy.Death += EnemyKilled;
     }
 
     void InitializeAchieves()
     {
-        remainingAchievements.Add("Bronze Medalist");
-        remainingAchievements.Add("Silver Medalist");
-        remainingAchievements.Add("Gold Medalist");
+        remainingAchievements.Add("Bronze Medalist 1");
+        remainingAchievements.Add("Silver Medalist 1");
+        remainingAchievements.Add("Gold Medalist 1");
+        remainingAchievements.Add("Bronze Medalist 2");
+        remainingAchievements.Add("Silver Medalist 2");
+        remainingAchievements.Add("Gold Medalist 2");
         remainingAchievements.Add("Massacre");
         remainingAchievements.Add("Genocide");
         remainingAchievements.Add("Trigger Happy");
         remainingAchievements.Add("All-Powerful");
+        remainingAchievements.Add("More Than 9 Lives");
+        remainingAchievements.Add("Perfect!");
     }
 
     void OnLevelWasLoaded()
@@ -40,17 +51,29 @@ public class AchievementManager : Singleton<AchievementManager>
     void CheckTimerChallenge()
     {
         float timeLeft = Object.FindFirstObjectByType<GameManager>().timeRemaining;
-        if (timeLeft >= 100)
+        if (sceneMan.current_level == 1)
         {
-            AddBufferedAchievement("Gold Medalist");
+            if (timeLeft >= 100)
+            {
+                AddBufferedAchievement("Gold Medalist 1");
+            }
+            if (timeLeft >= 85)
+            {
+                AddBufferedAchievement("Silver Medalist 1");
+            }
+            if (timeLeft >= 70)
+            {
+                AddBufferedAchievement("Bronze Medalist 1");
+            }
         }
-        if (timeLeft >= 90)
+    }
+
+    void PlayerDeath()
+    {
+        timesDied++;
+        if (timesDied >= 10)
         {
-            AddBufferedAchievement("Silver Medalist");
-        }
-        if (timeLeft >= 80)
-        {
-            AddBufferedAchievement("Bronze Medalist");
+            AddBufferedAchievement("More Than 9 Lives");
         }
     }
 
@@ -63,11 +86,20 @@ public class AchievementManager : Singleton<AchievementManager>
         }
     }
 
+    void EnemyKilled()
+    {
+        enemiesKilledInLevel++;
+        if (sceneMan.current_level == 1 && enemiesKilledInLevel >= 6)
+        {
+            AddBufferedAchievement("Massacre");
+        }
+    }
+
     void AddBufferedAchievement(string achieveName)
     {
         if (remainingAchievements.Contains(achieveName))
         {
-            bufferedText = bufferedText + "\n" + achieveName;
+            bufferedText = bufferedText + "\nAchievement Unlocked: " + achieveName;
             remainingAchievements.Remove(achieveName);
             RenderAchievements();
         }
