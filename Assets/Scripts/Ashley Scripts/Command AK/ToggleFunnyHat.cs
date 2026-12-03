@@ -37,6 +37,7 @@ public class ToggleFunnyHat : MonoBehaviour
             {
                 Hats stack = pool.SpawnHat(hatheight); //where to spawn hat 
                 hatStack.Push(stack);
+             //   Debug.Log("Not Bad Activiated");
             }
             if (isBad)
             {
@@ -46,6 +47,7 @@ public class ToggleFunnyHat : MonoBehaviour
 
                 Hats stack = newHat.GetComponent<Hats>();   
                 hatStack.Push(stack);
+             //   Debug.Log("Bad Activiated");
             }
 
 
@@ -62,12 +64,14 @@ public class ToggleFunnyHat : MonoBehaviour
             {
                 Hats removed = hatStack.Pop(); //taking top hat off
                 removed.ReturnToPool(); //putting that hat back into the pool 
+             //   Debug.Log("Not Bad Activiated");
             }
 
             if(isBad)
             {
                 Hats removed = hatStack.Pop();
                 Destroy(removed.gameObject);
+             //   Debug.Log("Bad Activiated");
             }
                
         }
