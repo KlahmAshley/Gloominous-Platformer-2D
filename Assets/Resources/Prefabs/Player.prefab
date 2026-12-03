@@ -290,6 +290,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   funnyHat: {fileID: 7251051959682223166, guid: 1c3c1f2be2cd2ec4eaf6e14295d893f7, type: 3}
+  isBad: 0
+  pTransform: {fileID: 2639586076621535498}
 --- !u!95 &3054252581675637110
 Animator:
   serializedVersion: 7
