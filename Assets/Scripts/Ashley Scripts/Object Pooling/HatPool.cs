@@ -3,7 +3,7 @@ using UnityEngine.Pool;
 
 public class HatPool : MonoBehaviour
 {
-    //CODE IS PARTIALLY FROM : https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/pool/objectpool1
+    //CODE FROM LECTURE AND IS PARTIALLY FROM : https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/pool/objectpool1
 
     public GameObject hat;
 
@@ -63,7 +63,7 @@ public class HatPool : MonoBehaviour
         p.transform.localPosition = Vector2.zero;
     }
 
-    public Hats SpawnHat(Vector2 stackheight)
+    public Hats SpawnHat(Vector3 stackheight)
     {
         Hats h = hatPool.Get();
         h.transform.localPosition = stackheight;

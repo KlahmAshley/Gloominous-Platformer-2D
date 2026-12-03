@@ -25,5 +25,5 @@ public abstract class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public abstract void Notify(Subject subject);
+    public abstract void Notify(Subject subject); //Observer
 }
