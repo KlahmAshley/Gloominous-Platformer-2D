@@ -125,9 +125,14 @@ public class AchievementManager : Singleton<AchievementManager>
             AddBufferedAchievement("Perfect!");
         }
         print(powerupsGotTotal);
+        print(enemiesKilledTotal);
         if (powerupsGotTotal >= 21)
         {
             AddBufferedAchievement("All-Powerful");
+        }
+        if (enemiesKilledTotal >= 24)
+        {
+            AddBufferedAchievement("Genocide");
         }
         if (!remainingAchievements.Contains("Bronze Medalist 1") && !remainingAchievements.Contains("Bronze Medalist 2") && !remainingAchievements.Contains("Bronze Medalist 3"))
         {
@@ -171,6 +176,10 @@ public class AchievementManager : Singleton<AchievementManager>
             AddBufferedAchievement("Massacre");
         }
         else if (sceneMan.current_level == 2 && enemiesKilledInLevel >= 9)
+        {
+            AddBufferedAchievement("Massacre");
+        }
+        else if (sceneMan.current_level == 3 && enemiesKilledInLevel >= 9)
         {
             AddBufferedAchievement("Massacre");
         }
