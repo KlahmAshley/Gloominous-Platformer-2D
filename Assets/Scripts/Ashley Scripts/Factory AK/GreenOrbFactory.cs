@@ -4,7 +4,7 @@ public class GreenOrbFactory : OrbFactory
 {
     public override IOrb ChangeOrb(Color ColourChange)
     {
-        return new GreenOrb();
+        return new GameObject().AddComponent<GreenOrb>();
     }
 
 }
