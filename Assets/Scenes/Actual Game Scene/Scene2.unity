@@ -7019,19 +7019,19 @@ PrefabInstance:
     - target: {fileID: 8166881919853294929, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: redP
       value: 
-      objectReference: {fileID: 3819296022880137587, guid: 743a55ed040ddee47b667716eaad9c2b, type: 3}
+      objectReference: {fileID: 4846089615922171369, guid: 743a55ed040ddee47b667716eaad9c2b, type: 3}
     - target: {fileID: 8166881919853294929, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: blueP
       value: 
-      objectReference: {fileID: 3819296022880137587, guid: 776142cbfe6e1ef40abef4ec28afd954, type: 3}
+      objectReference: {fileID: 4846089615922171369, guid: 776142cbfe6e1ef40abef4ec28afd954, type: 3}
     - target: {fileID: 8166881919853294929, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: greenP
       value: 
-      objectReference: {fileID: 3819296022880137587, guid: d7a704a3889828a41bae597e8ae1f294, type: 3}
+      objectReference: {fileID: 4846089615922171369, guid: d7a704a3889828a41bae597e8ae1f294, type: 3}
     - target: {fileID: 8166881919853294929, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: normalP
       value: 
-      objectReference: {fileID: 3819296022880137587, guid: 5945ff2b51dbf874c9ac619fd9bf42d9, type: 3}
+      objectReference: {fileID: 4846089615922171369, guid: 5945ff2b51dbf874c9ac619fd9bf42d9, type: 3}
     - target: {fileID: 8166881919853294929, guid: 108140443580d234fadf1a463ca2f8c6, type: 3}
       propertyPath: orbCounter
       value: 

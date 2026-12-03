@@ -118,6 +118,7 @@ public class PlayerMovement : MonoBehaviour
         if (skinColour.characterColor != Color.white)
         {
             gun.Shoot(skinColour.characterColor);
+            skinColour.characterColor = Color.white;
             skinColour.SetColour(Color.white);
         }
     }
