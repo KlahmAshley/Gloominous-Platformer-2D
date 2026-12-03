@@ -19220,7 +19220,7 @@ MonoBehaviour:
   leftText: {fileID: 1327504835}
   rightText: {fileID: 824072688}
   jumpText: {fileID: 468906893}
-  shootText: {fileID: 0}
+  shootText: {fileID: 1577817439}
 --- !u!114 &1592101234
 MonoBehaviour:
   m_ObjectHideFlags: 0
