@@ -144,6 +144,9 @@ public class AchievementManager : Singleton<AchievementManager>
         {
             AddBufferedAchievement("Gold Medalist Specialist");
         }
+        timesDied = 0;
+        powerupsGotTotal = 0;
+        enemiesKilledTotal = 0;
     }
 
     void PlayerDeath()
