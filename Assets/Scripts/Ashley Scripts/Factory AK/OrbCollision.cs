@@ -186,6 +186,8 @@ public class OrbCollision : Subject
                 IsEnemyReactionOn = true;
                 NotifyObservers();
             }
+
+            OnColourChanged?.Invoke(collision.tag.ToString());
         }
 
 
@@ -203,7 +205,7 @@ public class OrbCollision : Subject
                 SceneChanger.Instance.SetSceneByInt(SceneChanger.Instance.current_level + 1);
             }
         }
-        OnColourChanged?.Invoke(collision.tag.ToString());
+     
     }
 
     
