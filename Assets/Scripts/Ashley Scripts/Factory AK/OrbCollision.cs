@@ -24,19 +24,19 @@ public class OrbCollision : Subject
 
     public AudioSource orbPickupSound;
 
-    public ParticleSystem normalP;
-    public ParticleSystem redP;
-    public ParticleSystem greenP;
-    public ParticleSystem blueP;
+    public GameObject normalP;
+    public GameObject redP;
+    public GameObject greenP;
+    public GameObject blueP;
     public GameObject currentP;
 
     public Color characterColor = Color.white;
 
     public Transform pTransform;
 
-    private AshleyEnemy ashley;
-    private IrisEnemy iris;
-    private ZachEnemy zach;
+    private AshleyEnemy[] ashley;
+    private IrisEnemy[] iris;
+    private ZachEnemy[] zach;
 
     public bool IsEnemyReactionOn
     { 
@@ -57,11 +57,13 @@ public class OrbCollision : Subject
         AudioManager audioManager = UnityEngine.Object.FindFirstObjectByType<AudioManager>().GetComponent<AudioManager>();
         orbPickupSound = audioManager.orbPickupSound;
 
-        particlePoolAll = GetComponentInChildren<ParticleObjectPoolALL>();
+        //  particlePoolAll = GetComponentInChildren<ParticleObjectPoolALL>();
 
-        ParticlesALL currentP = particlePoolAll.SpawnNormal();
-        currentP.transform.SetParent(pTransform);
-        currentP.transform.localScale = Vector3.one;
+        //   ParticlesALL currentP = particlePoolAll.SpawnNormal();
+        //   currentP.transform.SetParent(pTransform);
+        //   currentP.transform.localScale = Vector3.one;
+
+        ChangeParticles(normalP);
 
         //  particleSpawner = GetComponent<ParticleSpawner>();
 
@@ -76,6 +78,17 @@ public class OrbCollision : Subject
         StartEnemies();
     }
  
+
+    private void ChangeParticles(GameObject changeP)
+    {
+        if(currentP != null)
+        {
+         currentP.SetActive(false);
+        }
+        currentP = changeP;
+
+        currentP.SetActive(true);
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
 
@@ -94,7 +107,9 @@ public class OrbCollision : Subject
             //     currentP.transform.SetParent(pTransform);
             //     currentP.transform.localScale = Vector3.one;
 
-            SetColour(Color.red);
+            // SetColour(Color.red);
+
+            ChangeParticles(redP);
 
         }
  
@@ -113,7 +128,9 @@ public class OrbCollision : Subject
             //      currentP.transform.SetParent(pTransform);
             //      currentP.transform.localScale = Vector3.one;
 
-            SetColour(Color.blue);
+            // SetColour(Color.blue);
+
+            ChangeParticles(blueP);
         }
 
 
@@ -131,10 +148,9 @@ public class OrbCollision : Subject
             //    currentP.transform.SetParent(pTransform);
             //   currentP.transform.localScale = Vector3.one;
 
-            SetColour(Color.green);
+            //  SetColour(Color.green);
 
-
-            StartCoroutine(ColourTime(5));
+            ChangeParticles(greenP);
         }
 
 
@@ -166,52 +182,78 @@ public class OrbCollision : Subject
         }
     }
 
+    
     public void SetColour(Color colour)
     {
-        ParticlesALL currentP = null;
+       // ParticlesALL currentP = null;
         characterColor = colour;
         if (colour == Color.green)
         {
-            currentP = particlePoolAll.SpawnGreen();
+            //  currentP = particlePoolAll.SpawnGreen();
+            ChangeParticles(greenP);
         }
         else if (colour == Color.blue)
         {
-            currentP = particlePoolAll.SpawnBlue();
+            //  currentP = particlePoolAll.SpawnBlue();
+            ChangeParticles(blueP);
         }
         else if (colour == Color.red)
         {
-            currentP = particlePoolAll.SpawnRed();
+            ChangeParticles(redP);
+            //  currentP = particlePoolAll.SpawnRed();
         }
         else if (colour == Color.white)
         {
-            currentP = particlePoolAll.SpawnNormal();
+            //  currentP = particlePoolAll.SpawnNormal();
+            ChangeParticles(normalP);
             PlayerSprite.color = colour;
         }
-        currentP.transform.SetParent(pTransform);
-        currentP.transform.localScale = Vector3.one;
+      //  currentP.transform.SetParent(pTransform);
+      //  currentP.transform.localScale = Vector3.one;
         StartCoroutine(ColourTime(5));
     }
 
+    
     private IEnumerator ColourTime(float waitTime)
     {
         yield return new WaitForSeconds(waitTime);
 
-        particlePoolAll.SpawnNormal();
+        ChangeParticles(normalP);
+        //particlePoolAll.SpawnNormal();
         //   currentP = particleSpawner.spawnParticle(normalP, pTransform, currentP);
         //  currentP.transform.SetParent(pTransform);
         //  currentP.transform.localScale = Vector3.one;
 
     }
+    
     private void StartEnemies()
     {
         IsEnemyReactOn = true;
-        ashley = (AshleyEnemy)FindObjectOfType(typeof(AshleyEnemy));
-        iris = (IrisEnemy)FindObjectOfType(typeof(IrisEnemy));
-        zach = (ZachEnemy)FindObjectOfType(typeof(ZachEnemy));
 
-        Attach(ashley);
-        Attach(iris);
-        Attach(zach);
+        ashley = FindObjectsByType<AshleyEnemy>(FindObjectsSortMode.None);
+        iris = FindObjectsByType<IrisEnemy>(FindObjectsSortMode.None);
+        zach = FindObjectsByType<ZachEnemy>(FindObjectsSortMode.None);
+
+        //ashley =(AshleyEnemy)FindObjectOfType(typeof(AshleyEnemy));
+        // iris = (IrisEnemy)FindObjectOfType(typeof(IrisEnemy));
+        // zach = (ZachEnemy)FindObjectOfType(typeof(ZachEnemy));
+
+        foreach (AshleyEnemy e in ashley)
+        {
+            Attach(e);
+        }
+        foreach (IrisEnemy e in iris)
+        {
+            Attach(e);
+        }
+        foreach (ZachEnemy e in zach)
+        {
+            Attach(e);
+        }
+
+       // Attach(ashley);
+       // Attach(iris);
+       // Attach(zach);
 
     }
 
