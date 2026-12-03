@@ -7,7 +7,7 @@ public class SceneChanger : Singleton<SceneChanger>
 {
     public bool isReplay = false;
     public List<InputRoot> inputRecording = new List<InputRoot>();
-    public int current_level = 0;
+    public int current_level;
     public static event Action PlayerDied;
 
     public void SetSceneByInt(int scene)

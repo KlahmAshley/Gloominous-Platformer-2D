@@ -6,11 +6,10 @@ public class HatCommand : ICommand
    
     private ToggleFunnyHat toggleFunnyHat;
     private bool IsHatOn;
-  
-   public HatCommand(ToggleFunnyHat funnyHat)
-    {
-        this.toggleFunnyHat = funnyHat;  
-    }
+  public HatCommand(ToggleFunnyHat funnyHat)
+   {
+       this.toggleFunnyHat = funnyHat;  
+   }
 
     public void Execute()
     {
