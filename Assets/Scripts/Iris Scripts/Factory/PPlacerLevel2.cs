@@ -6,11 +6,9 @@ public class PPlacerLevel2 : MonoBehaviour
 
     void Start()
     {
-        powerupFactory.CreatePower(Powerups.Speed, new Vector2(16.01f, -7.82f));
-        powerupFactory.CreatePower(Powerups.Speed, new Vector2(-9.45f, 13.11f));
-        powerupFactory.CreatePower(Powerups.Jump, new Vector2(-4.44f, -1.81f));
-        powerupFactory.CreatePower(Powerups.Jump, new Vector2(21.96f, 2.3f));
-        powerupFactory.CreatePower(Powerups.Jump, new Vector2(3.5f, 9.04f));
-        powerupFactory.CreatePower(Powerups.Big, new Vector2(25.96f, 6.07f));
+        powerupFactory.CreatePower(Powerups.Speed, new Vector2(-13.38f, -0.05f));
+        powerupFactory.CreatePower(Powerups.Jump, new Vector2(-4.39f, -2.74f));
+        powerupFactory.CreatePower(Powerups.Jump, new Vector2(12.36f, 3.21f));
+        powerupFactory.CreatePower(Powerups.Big, new Vector2(15.05f, -7.67f));
     }
 }

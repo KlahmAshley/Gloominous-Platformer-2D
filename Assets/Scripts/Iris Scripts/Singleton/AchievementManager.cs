@@ -34,9 +34,6 @@ public class AchievementManager : Singleton<AchievementManager>
         remainingAchievements.Add("Bronze Medalist 2");
         remainingAchievements.Add("Silver Medalist 2");
         remainingAchievements.Add("Gold Medalist 2");
-        remainingAchievements.Add("Bronze Medalist 3");
-        remainingAchievements.Add("Silver Medalist 3");
-        remainingAchievements.Add("Gold Medalist 3");
         remainingAchievements.Add("Massacre");
         remainingAchievements.Add("Genocide");
         remainingAchievements.Add("Trigger Happy");
@@ -69,27 +66,11 @@ public class AchievementManager : Singleton<AchievementManager>
                 AddBufferedAchievement("Bronze Medalist 1");
             }
         }
-        else if (sceneMan.current_level == 1)
-        {
-            if (timeLeft >= 100)
-            {
-                AddBufferedAchievement("Gold Medalist 2");
-            }
-            if (timeLeft >= 85)
-            {
-                AddBufferedAchievement("Silver Medalist 2");
-            }
-            if (timeLeft >= 70)
-            {
-                AddBufferedAchievement("Bronze Medalist 2");
-            }
-        }
     }
 
     void PlayerDeath()
     {
         timesDied++;
-        enemiesKilledInLevel = 0;
         if (timesDied >= 10)
         {
             AddBufferedAchievement("More Than 9 Lives");
@@ -108,12 +89,7 @@ public class AchievementManager : Singleton<AchievementManager>
     void EnemyKilled()
     {
         enemiesKilledInLevel++;
-        print(enemiesKilledInLevel);
         if (sceneMan.current_level == 1 && enemiesKilledInLevel >= 6)
-        {
-            AddBufferedAchievement("Massacre");
-        }
-        else if (sceneMan.current_level == 2 && enemiesKilledInLevel >= 9)
         {
             AddBufferedAchievement("Massacre");
         }

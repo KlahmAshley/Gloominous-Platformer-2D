@@ -26,8 +26,7 @@ public class Projectile : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            collision.GetComponent<PlayerMovement>().ChangeHealth(-1);
-            bulletPool.ReturnObject(gameObject);
+            player.GetComponent<PlayerMovement>().ChangeHealth(-1);
         }
         else if (!collision.CompareTag("Enemy"))
         {
