@@ -40,7 +40,7 @@ the factory has been modified to be a proper pattern implementation, and is set 
 
 Screenshots:
 
-<img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
+<img width="548" height="176" alt="image" src="https://github.com/user-attachments/assets/f1a23511-347d-4c73-a86f-10c8a09467dc" />
 
 
 
