@@ -37,6 +37,7 @@ By: Zach
 
 Explanation:
 
+
 Screenshots:
 
 <img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
@@ -97,6 +98,23 @@ By: Zach
 Explanation:
 
 Flowchart/UML/Pseudocode:
+
+Generic Object Pool\
+Update:\
+   toggle Badmode
+on GetObject:\
+   if object in pool:\
+      remove from pool\
+      set active\
+   if no object available:\
+      call factory
+on ReturnObject
+   if not badmode:\
+      set object inactive
+      add to pool
+   if badmode:\
+      destroy it
+   
 
 -------------------------------------------------------------------------------------------
 **Observer & State**
