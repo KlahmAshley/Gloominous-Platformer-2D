@@ -29,6 +29,7 @@ By: Iris
 
 Explanation:
 
+The replay system was modified to run all input handling on FixedUpdate instead of splitting them between Update and FixedUpdate. This was done because originally if the framerate was different between the actual attempt and the replay then it would desync extremely easily, making the replay functionally useless if the framerate changed at all. This issue was fixed by recording player inputs in Update, since it's the only function that can appropriately capture inputs. Then in FixedUpdate it then executes on whatever recorded inputs were added (and then cleansing the buffer), to ensure consistency between gameplay and replay. During the replay inputs are all done in FixedUpdate, going through a list of all inputs which were recorded every FixedUpdate cycle during the player's attempt. The benefit to this system is that the replay now accurately represents what the player did regardless of framerate, since the input execution is now all handled by FixedUpdate, which is agnostic to framerate.
 Screenshots:
 
 
@@ -37,6 +38,7 @@ By: Zach
 Explanation:
 
 Screenshots:
+
 <img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
 
 
@@ -61,8 +63,33 @@ By: Iris
 
 Explanation:
 
-Flowchart/UML/Pseudocode:
+Pseudocode: 
 
+Bullet spawner object\
+On start:\
+   &nbsp;Repeat 3 times:\
+     &nbsp; &nbsp;    Get bullet object\
+      &nbsp; &nbsp;   Tell bullet who the player is\
+    &nbsp; &nbsp;     Add bullet to queue\
+On shoot:\
+  &nbsp;   Take next bullet in queue\
+  &nbsp;   Despawn it (in case it's already enabled)\
+  &nbsp;   Enable it\
+  &nbsp;   Add bullet to end of queue\
+ &nbsp;    Send bullet fired signal (for achievement manager)\
+
+Bullet object\
+On spawn:\
+   &nbsp;  Set active\
+  &nbsp;Set position at player's position\
+  &nbsp;   Set sprite to player's colour\
+  &nbsp;   Set direction to player's current facing direction\
+ &nbsp;    Add velocity\
+  &nbsp;   Trigger despawn function in 3 seconds\
+On despawn:\
+  &nbsp;   Stop despawn coroutine (so it doesn't stack from multiple despawn triggers)\
+   &nbsp;  Set inactive\
+   &nbsp;  Reset velocity
 
 **Implementation 3 : Enemy Pooling**
 By: Zach
@@ -78,6 +105,7 @@ Flowchart/UML/Pseudocode:
 By: Ashley 
 
 Explanation:
+
 
 Flowchart/UML/Pseudocode:
 
