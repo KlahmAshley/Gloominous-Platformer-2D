@@ -54,7 +54,6 @@ Explanation:
 For my optimization pattern i decided to implement a Object Pool for the hats in my command pattern. Originally the Hat Command was enabling and disabling a singular hat on top of the players head. With the implementation of the Object Pool hats are now spawned on top of the players head and when removed the hat is placed into the object pool. When clicking L the hat command is executed creating a new hat component, changing the height in relation to the player and any another hats and is pushed into the stack. The max amount of hats allowed in a stack is 25 hats. When H is pressed Hat off is executed/ the undo command is invoked. Hat off pops the last hat added to the queue and returns it to the object pool.
 
 Flowchart/UML/Pseudocode:
-
 <img width="259" height="294" alt="Screenshot 2026-12-03 204601" src="https://github.com/user-attachments/assets/d9b576e5-2027-4de9-86b0-72b128885e9d" />
 
 
@@ -109,6 +108,8 @@ Explanation:
 
 
 Flowchart/UML/Pseudocode:
+
+<img width="742" height="518" alt="Screenshot 2026-12-03 215644" src="https://github.com/user-attachments/assets/150d6ee8-162a-4f32-9197-2ec7065dabd6" />
 
 
 **Implementation 2 : Achivement System (Observer)**
