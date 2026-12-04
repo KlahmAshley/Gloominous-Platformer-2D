@@ -124,12 +124,14 @@ Flowchart/UML/Pseudocode:
 <img width="318" height="361" alt="dvsvsvdsvfdvd" src="https://github.com/user-attachments/assets/16e62ccf-d401-4086-9156-21537d00b9d4" />
 
 
-**Implementation 3 : **
+**Implementation 3 : Stats Ui**
 By: Zach
 
 Explanation:
 
 Flowchart/UML/Pseudocode:
+
+<img width="1307" height="473" alt="image" src="https://github.com/user-attachments/assets/d324234f-d862-44c3-9717-1ac269c60678" />
 
 --------------------------------------------------------------
 
@@ -454,6 +456,7 @@ Resources used:
 https://unity.com/resources/design-patterns-solid-ebook
 https://reactiveprogramming.io/blog/en/design-patterns/factory-method
 https://github.com/PacktPublishing/Game-Development-Patterns-with-Unity-2021-Second-Edition
+https://www.youtube.com/watch?v=3EGXrJRCWLg
 
 All audio was either made with jsfxr or found on Freesound -> Creative Commons
 
