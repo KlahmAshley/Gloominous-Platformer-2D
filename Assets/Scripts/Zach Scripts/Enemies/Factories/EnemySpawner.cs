@@ -10,7 +10,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] List<Vector3> irises;
     [SerializeField] List<Vector3> zachs;
 
-    private void Start()
+    private void Awake()
     {
         foreach (var s in ashleys)
         {

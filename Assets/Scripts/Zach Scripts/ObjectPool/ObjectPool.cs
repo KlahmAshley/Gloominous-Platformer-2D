@@ -9,7 +9,6 @@ public class ObjectPool : MonoBehaviour
     [SerializeField] public ObjectFactory Factory;
     private Queue<GameObject> objectPool = new Queue<GameObject>();
     public bool isBad = false;
-
     public void Update()
     {
         if (Input.GetKeyDown(KeyCode.B))
@@ -35,7 +34,6 @@ public class ObjectPool : MonoBehaviour
         //    return Instantiate(projectilePrefab);
         //}
     }
-
     public void ReturnObject(GameObject obj)
     {
         if (!isBad)
