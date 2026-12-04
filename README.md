@@ -36,7 +36,7 @@ Screenshots:
 By: Zach
 
 Explanation:
-
+the factory has been modified to be a proper pattern implementation, and is set up to be a scriptable object made with modularity as its core intent. this was done because it was firstly not correctly implemented before, and secondly because under normal circumstances, a factory is most effective as a modular structure able to create variable types of objects on demand.
 
 Screenshots:
 
@@ -96,6 +96,7 @@ On despawn:\
 By: Zach
 
 Explanation:
+I added some simple optimization using a pool for all enemy objects, also tying my object pool directly to the factory to hopefully allow it to be totally modular in what it can store. initially my object pool was designed to pool the "zachEnemy" bullets to optimize in case the somewhat consistent instantiation and destruction was disruptive, but I modified it to be usable with any prefab and properly pool and create wherever necessary. of course, given the actual scale of our game, this change is mostly unnecessary and the profiler sees little change from it, but assuming the game were larger it would certainly have greater impact.
 
 Flowchart/UML/Pseudocode:
 
@@ -146,6 +147,7 @@ Flowchart/UML/Pseudocode:
 By: Zach
 
 Explanation:
+this implementation is substantially simpler than others, the orb tracker and stat tracker each subscribe to the playerMovement and then respectively Orbcollision and PowerupCollider, then listen for when the player picks up or loses any orbs or powerups, in either case, the respective publisher invokes the event and the observer updates the respective UI text.
 
 Flowchart/UML/Pseudocode:
 
