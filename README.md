@@ -1,4 +1,14 @@
 **Game Engine Design & Implementation Project Final**
+
+**ADDITIONAL LINKS:**
+
+**Google Slides:** 
+https://docs.google.com/presentation/d/1YVyPqht4XI8UufvScDsH5wjyn_QwuEP1x0EkGmlwSgQ/edit?usp=sharing
+
+
+**Enemy Reaction Video:**
+https://drive.google.com/file/d/1bID0ELW2QZ5L3F6kP3qhbknisBp49Nsx/view?usp=sharing
+
 --------------------------------------
 **Game Design Pattern improvements:**
 
