@@ -10,16 +10,21 @@ https://docs.google.com/presentation/d/1YVyPqht4XI8UufvScDsH5wjyn_QwuEP1x0EkGmlw
 https://drive.google.com/file/d/1bID0ELW2QZ5L3F6kP3qhbknisBp49Nsx/view?usp=sharing
 
 --------------------------------------
-**Game Design Pattern improvements:**
+**Game Design Pattern improvements/General Game Improvements:**
 
 By: Ashley 
 
 Explanation:
+My improvements between the check in and the final mainly focused on art and the visuals to our game with: animations, particles, tile map and tile screen. I improved my command pattern as well which i will go into depth in the optimization section of this ReadMe.
 
 Screenshots:
+<img width="582" height="325" alt="Screenshot 2026-12-03 191442" src="https://github.com/user-attachments/assets/3201064b-f05a-4445-9a54-00a61b7fe424" />
+<img width="128" height="144" alt="BasicSpriteshged" src="https://github.com/user-attachments/assets/b9b60b90-cc86-4de9-8664-2c201785d203" />
+<img width="456" height="218" alt="Screenshot 2026-12-03 201110" src="https://github.com/user-attachments/assets/4e46f7d3-1cad-48bd-a21d-c5f4f61261f2" />
+<img width="491" height="225" alt="Screenshot 2026-12-03 192022" src="https://github.com/user-attachments/assets/10428b51-54a1-42a2-8414-47035dfc1e09" />
+<img width="488" height="225" alt="Screenshot 2026-12-03 191935" src="https://github.com/user-attachments/assets/65067c93-5ebf-46f3-9090-5f8fdfa709bf" />
 
 
-**Implementation 2 : Bullet Pool for Player**
 By: Iris
 
 Explanation:
@@ -27,33 +32,28 @@ Explanation:
 Screenshots:
 
 
-
-**Implementation 3 : Enemy Pooling**
 By: Zach
 
 Explanation:
 
 Screenshots:
-
-
-
 <img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
 
-**General Game Improvements:**
-
-By: Ashley
-
-**INCLUDE ART SCREENSHOTS HERE FROM GAME
 
 
 **Optimization GDP**
+
 
 **Implementation 1 : Object Pooling for Hat Command Pattern**
 By: Ashley 
 
 Explanation:
 
+For my optimization pattern i decided to implement a Object Pool for the hats in my command pattern. Originally the Hat Command was enabling and disabling a singular hat on top of the players head. With the implementation of the Object Pool hats are now spawned on top of the players head and when removed the hat is placed into the object pool. When clicking L the hat command is executed creating a new hat component, changing the height in relation to the player and any another hats and is pushed into the stack. The max amount of hats allowed in a stack is 25 hats. When H is pressed Hat off is executed/ the undo command is invoked. Hat off pops the last hat added to the queue and returns it to the object pool.
+
 Flowchart/UML/Pseudocode:
+
+<img width="259" height="294" alt="Screenshot 2026-12-03 204601" src="https://github.com/user-attachments/assets/d9b576e5-2027-4de9-86b0-72b128885e9d" />
 
 
 **Implementation 2 : Bullet Pool for Player**
@@ -88,6 +88,8 @@ By: Iris
 Explanation:
 
 Flowchart/UML/Pseudocode:
+
+<img width="318" height="361" alt="dvsvsvdsvfdvd" src="https://github.com/user-attachments/assets/16e62ccf-d401-4086-9156-21537d00b9d4" />
 
 
 **Implementation 3 : **
