@@ -114,6 +114,8 @@ Flowchart/UML/Pseudocode:
 By: Iris
 
 Explanation:
+The UML diagram shows only the necessary information for the AchievementManager. The invoke actions written in the publisher triggers the corresponding function in Achievement Manager.
+The publishers invoke the signals when their respective action occurs, for instance in an enemy's death function, it also invokes Death(), which the AchievementManager is subscribed to, and triggers EnemyKilled(). This is useful because the observer doesn't care about the objects until they send their signals, at which point the AchievementManager checks if the player is now eligible for the corresponding achievements. This is good for optimization because the objects do not have references to each other, the publishers just send a signal which the AchievementManager is listening for, reducing the number of operations that need to be done.
 
 Flowchart/UML/Pseudocode:
 
