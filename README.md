@@ -62,6 +62,7 @@ Flowchart/UML/Pseudocode:
 By: Iris
 
 Explanation:
+The bullet spawner object, which is responsible for managing the bullet object pool, starts by instantiating 3 bullet objects, all of which start by disabling themselves. The 3 initial bullets are the only ones that are instantiated for the level's lifetime. Whenever the player shoots a bullet, it takes the next bullet in the queue, triggers the spawn script, then adds it back at the end of the queue. If the bullet it takes is already active, it is despawned to use, which is fine in most circumstances because the player will rarely have more than 3 projectiles out at once. Using object pooling is better for performance since it means new objects do not need to be constantly instantiated, instead the already existing objects are enabled and disabled when applicable. Theoretically, if the game handled a lot more projectiles then the optimization would be more substantial.
 
 Pseudocode: 
 
