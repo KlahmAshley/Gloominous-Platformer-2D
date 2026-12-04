@@ -1,75 +1,149 @@
 **Game Engine Design & Implementation Project Final**
+
+**Team contribution split**\
+**Ashley 33%** Visual Upgrades to the game, Hat object pool, Enemy Reaction Observer, Profiler testing\
+**Iris 34%** Improved replay system, fixed powerups, light gun for player bullet pool, Achievement System\
+**Zach 33%** Fixed enemy factory, fixed input system, enemy pooling, UI Stats
+
+**ADDITIONAL LINKS:**
+
+**Google Slides:** 
+https://docs.google.com/presentation/d/1YVyPqht4XI8UufvScDsH5wjyn_QwuEP1x0EkGmlwSgQ/edit?usp=sharing
+
+
+**Enemy Reaction Video:**
+https://drive.google.com/file/d/1bID0ELW2QZ5L3F6kP3qhbknisBp49Nsx/view?usp=sharing
+
 --------------------------------------
-**Game Design Pattern improvements:**
+**Game Design Pattern improvements/General Game Improvements:**
 
 By: Ashley 
 
 Explanation:
+My improvements between the check in and the final mainly focused on art and the visuals to our game with: animations, particles, tile map and tile screen. I improved my command pattern as well which i will go into depth in the optimization section of this ReadMe.
 
 Screenshots:
 
+<img width="582" height="325" alt="Screenshot 2026-12-03 191442" src="https://github.com/user-attachments/assets/3201064b-f05a-4445-9a54-00a61b7fe424" />
+<img width="128" height="144" alt="BasicSpriteshged" src="https://github.com/user-attachments/assets/b9b60b90-cc86-4de9-8664-2c201785d203" />
+<img width="456" height="218" alt="Screenshot 2026-12-03 201110" src="https://github.com/user-attachments/assets/4e46f7d3-1cad-48bd-a21d-c5f4f61261f2" />
+<img width="491" height="225" alt="Screenshot 2026-12-03 192022" src="https://github.com/user-attachments/assets/10428b51-54a1-42a2-8414-47035dfc1e09" />
+<img width="488" height="225" alt="Screenshot 2026-12-03 191935" src="https://github.com/user-attachments/assets/65067c93-5ebf-46f3-9090-5f8fdfa709bf" />\
 
-**Implementation 2 : Bullet Pool for Player**
+
 By: Iris
 
 Explanation:
 
+The replay system was modified to run all input handling on FixedUpdate instead of splitting them between Update and FixedUpdate. This was done because originally if the framerate was different between the actual attempt and the replay then it would desync extremely easily, making the replay functionally useless if the framerate changed at all. This issue was fixed by recording player inputs in Update, since it's the only function that can appropriately capture inputs. Then in FixedUpdate it then executes on whatever recorded inputs were added (and then cleansing the buffer), to ensure consistency between gameplay and replay. During the replay inputs are all done in FixedUpdate, going through a list of all inputs which were recorded every FixedUpdate cycle during the player's attempt. The benefit to this system is that the replay now accurately represents what the player did regardless of framerate, since the input execution is now all handled by FixedUpdate, which is agnostic to framerate.
+
+
 Screenshots:
 
 
+<img width="563" height="562" alt="gbsfdgenfhj,ghgfgd" src="https://github.com/user-attachments/assets/22802c54-088b-4e12-b3de-6db0fd4ea426" />
 
-**Implementation 3 : Enemy Pooling**
 By: Zach
 
 Explanation:
+the factory has been modified to be a proper pattern implementation, and is set up to be a scriptable object made with modularity as its core intent. this was done because it was firstly not correctly implemented before, and secondly because under normal circumstances, a factory is most effective as a modular structure able to create variable types of objects on demand.
 
 Screenshots:
 
-
-
-<img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
-
-**General Game Improvements:**
-
-By: Ashley
-
-**INCLUDE ART SCREENSHOTS HERE FROM GAME
+<img width="548" height="176" alt="image" src="https://github.com/user-attachments/assets/f1a23511-347d-4c73-a86f-10c8a09467dc" />
 
 
 **Optimization GDP**
 
 **Implementation 1 : Object Pooling for Hat Command Pattern**
+
 By: Ashley 
+
+<img width="143" height="376" alt="Screenshot 2026-12-03 192311" src="https://github.com/user-attachments/assets/c4de9eb4-070d-41e9-bc65-ffce39b0397d" />
 
 Explanation:
 
+For my optimization pattern i decided to implement a Object Pool for the hats in my command pattern. Originally the Hat Command was enabling and disabling a singular hat on top of the players head. With the implementation of the Object Pool hats are now spawned on top of the players head and when removed the hat is placed into the object pool. When clicking L the hat command is executed creating a new hat component, changing the height in relation to the player and any another hats and is pushed into the stack. The max amount of hats allowed in a stack is 25 hats. When H is pressed Hat off is executed/ the undo command is invoked. Hat off pops the last hat added to the queue and returns it to the object pool.
+
 Flowchart/UML/Pseudocode:
+
+<img width="259" height="294" alt="Screenshot 2026-12-03 204601" src="https://github.com/user-attachments/assets/d9b576e5-2027-4de9-86b0-72b128885e9d" />
 
 
 **Implementation 2 : Bullet Pool for Player**
 By: Iris
 
 Explanation:
+The bullet spawner object, which is responsible for managing the bullet object pool, starts by instantiating 3 bullet objects, all of which start by disabling themselves. The 3 initial bullets are the only ones that are instantiated for the level's lifetime. Whenever the player shoots a bullet, it takes the next bullet in the queue, triggers the spawn script, then adds it back at the end of the queue. If the bullet it takes is already active, it is despawned to use, which is fine in most circumstances because the player will rarely have more than 3 projectiles out at once. Using object pooling is better for performance since it means new objects do not need to be constantly instantiated, instead the already existing objects are enabled and disabled when applicable. Theoretically, if the game handled a lot more projectiles then the optimization would be more substantial.
 
-Flowchart/UML/Pseudocode:
+Pseudocode: 
 
+Bullet spawner object\
+On start:\
+   &nbsp;Repeat 3 times:\
+     &nbsp; &nbsp;    Get bullet object\
+      &nbsp; &nbsp;   Tell bullet who the player is\
+    &nbsp; &nbsp;     Add bullet to queue\
+On shoot:\
+  &nbsp;   Take next bullet in queue\
+  &nbsp;   Despawn it (in case it's already enabled)\
+  &nbsp;   Enable it\
+  &nbsp;   Add bullet to end of queue\
+ &nbsp;    Send bullet fired signal (for achievement manager)\
+
+Bullet object\
+On spawn:\
+   &nbsp;  Set active\
+  &nbsp;Set position at player's position\
+  &nbsp;   Set sprite to player's colour\
+  &nbsp;   Set direction to player's current facing direction\
+ &nbsp;    Add velocity\
+  &nbsp;   Trigger despawn function in 3 seconds\
+On despawn:\
+  &nbsp;   Stop despawn coroutine (so it doesn't stack from multiple despawn triggers)\
+   &nbsp;  Set inactive\
+   &nbsp;  Reset velocity
 
 **Implementation 3 : Enemy Pooling**
+
 By: Zach
 
 Explanation:
 
+I added some simple optimization using a pool for all enemy objects, also tying my object pool directly to the factory to hopefully allow it to be totally modular in what it can store. initially my object pool was designed to pool the "zachEnemy" bullets to optimize in case the somewhat consistent instantiation and destruction was disruptive, but I modified it to be usable with any prefab and properly pool and create wherever necessary. of course, given the actual scale of our game, this change is mostly unnecessary and the profiler sees little change from it, but assuming the game were larger it would certainly have greater impact.
+
 Flowchart/UML/Pseudocode:
 
+Generic Object Pool\
+Update:\
+&nbsp;   toggle Badmode
+on GetObject:\
+&nbsp;   if object in pool:\
+&nbsp;      remove from pool\
+&nbsp;      set active\
+   if no object available:\
+  &nbsp;    call factory
+on ReturnObject
+&nbsp;   if not badmode:\
+&nbsp;      set object inactive
+ &nbsp;     add to pool
+   if badmode:\
+      destroy it
+   
 -------------------------------------------------------------------------------------------
 **Observer & State**
 
 **Implementation 1 : Enemy Reaction (Observer)**
+
 By: Ashley 
 
 Explanation:
 
+For my observer pattern I made it so when 5 orbs are collected the enemies sprite changes to a different reaction. I made Enemy the observer class by adding an additional Notify method that each enemy inherits. Within the enemies they each are now effected by the subject when NotifyObserver is called. This makes the isEnemyReactionOn bool true and the enemies will subsequently change to their reaction sprite. Orb Collision inherits from Subject, and is what the observers subscribe too. The Orb Collision script checks if the react amount of orbs have been collected (5) and notifies the observers when it does causing the reaction change. 
+
 Flowchart/UML/Pseudocode:
+
+<img width="485" height="338" alt="Screenshot 2026-12-03 225528" src="https://github.com/user-attachments/assets/498b9123-0684-4ad1-a0c5-974b390a4107" />
 
 
 **Implementation 2 : Achivement System (Observer)**
@@ -77,50 +151,46 @@ By: Iris
 
 Explanation:
 
+The UML diagram shows only the necessary information for the AchievementManager. The invoke actions written in the publisher triggers the corresponding function in Achievement Manager.
+The publishers invoke the signals when their respective action occurs, for instance in an enemy's death function, it also invokes Death(), which the AchievementManager is subscribed to, and triggers EnemyKilled(). This is useful because the observer doesn't care about the objects until they send their signals, at which point the AchievementManager checks if the player is now eligible for the corresponding achievements. This is good for optimization because the objects do not have references to each other, the publishers just send a signal which the AchievementManager is listening for, reducing the number of operations that need to be done.
+
 Flowchart/UML/Pseudocode:
 
+<img width="318" height="361" alt="dvsvsvdsvfdvd" src="https://github.com/user-attachments/assets/16e62ccf-d401-4086-9156-21537d00b9d4" />
 
-**Implementation 3 : **
+**Implementation 3 : Stats Ui**
+
 By: Zach
 
 Explanation:
 
+this implementation is substantially simpler than others, the orb tracker and stat tracker each subscribe to the playerMovement and then respectively Orbcollision and PowerupCollider, then listen for when the player picks up or loses any orbs or powerups, in either case, the respective publisher invokes the event and the observer updates the respective UI text.
+
 Flowchart/UML/Pseudocode:
+
+<img width="1307" height="473" alt="image" src="https://github.com/user-attachments/assets/d324234f-d862-44c3-9717-1ac269c60678" />
 
 --------------------------------------------------------------
 
 Profiling:
 
+For the profiling we had set up both the Hat Pool and Bullet Pool (Enemy) to switch to a poorly optimized version of its function when B is pressed. Instead of having the objects correctly instantiated then returned to the pool, this poor version would instead instantiate the bullet or hat then destroy it when finished instead of pooling. Due to the small nature of the game we did not see any significant changes in the profiler. 
+
+With Pooling:
+
+<img width="949" height="251" alt="GoodPoolProfiler" src="https://github.com/user-attachments/assets/3d953251-6f56-4af6-992d-492536dba13a" />
+
+Without Pooling:
+
+<img width="950" height="248" alt="BadPoolProfiler" src="https://github.com/user-attachments/assets/f8af95d2-45e2-4b52-acde-e905676b0e0c" />
+
+Related Code:
+
+<img width="605" height="540" alt="Screenshot 2026-12-03 230533" src="https://github.com/user-attachments/assets/ef948164-613c-46cd-8351-505a31401c15" />
+<img width="362" height="520" alt="Screenshot 2026-12-03 230606" src="https://github.com/user-attachments/assets/22802904-36b1-4ada-81e5-b15d66610ff6" />\
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Any Third Party content is cited within its respective script.
 
 
 -----------------------------------------------------------------------
@@ -410,6 +480,7 @@ Resources used:
 https://unity.com/resources/design-patterns-solid-ebook
 https://reactiveprogramming.io/blog/en/design-patterns/factory-method
 https://github.com/PacktPublishing/Game-Development-Patterns-with-Unity-2021-Second-Edition
+https://www.youtube.com/watch?v=3EGXrJRCWLg
 
 All audio was either made with jsfxr or found on Freesound -> Creative Commons
 
