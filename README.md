@@ -26,6 +26,9 @@ Explanation:
 Screenshots:
 
 
+
+<img width="451" height="682" alt="image" src="https://github.com/user-attachments/assets/75b473e4-f25a-4572-a3a2-e4f9393d7609" />
+
 **General Game Improvements:**
 
 By: Ashley
